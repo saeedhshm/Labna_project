@@ -65,7 +65,7 @@ export function ProductCard({
   const { t, i18n } = useTranslation();
 
   const language: AppLanguage =
-    i18n.resolvedLanguage === 'ar'
+    i18n.resolvedLanguage?.startsWith('ar')
       ? 'ar'
       : 'en';
 
@@ -114,12 +114,7 @@ export function ProductCard({
           </Pressable>
 
           <View
-            style={[
-              styles.favorite,
-              language === 'ar'
-                ? styles.favoriteRTL
-                : styles.favoriteLTR,
-            ]}
+            style={styles.favorite}
           >
             <FavoriteButton
               productID={product.id}
@@ -146,12 +141,7 @@ export function ProductCard({
         >
           <Text
             numberOfLines={2}
-            style={[
-              styles.name,
-              language === 'ar'
-                ? styles.textRTL
-                : styles.textLTR,
-            ]}
+            style={styles.name}
           >
             {name}
           </Text>
@@ -174,12 +164,7 @@ export function ProductCard({
             />
           ) : (
             <Text
-              style={[
-                styles.unavailable,
-                language === 'ar'
-                  ? styles.textRTL
-                  : styles.textLTR,
-              ]}
+              style={styles.unavailable}
             >
               {t(
                 'product.unavailable',
@@ -254,14 +239,7 @@ const styles = StyleSheet.create({
   favorite: {
     position: 'absolute',
     top: spacing.small,
-  },
-
-  favoriteLTR: {
-    right: spacing.small,
-  },
-
-  favoriteRTL: {
-    left: spacing.small,
+    end: spacing.small,
   },
 
   details: {
@@ -274,11 +252,13 @@ const styles = StyleSheet.create({
     minHeight:
       typography.headline.lineHeight * 2,
     color: colors.labnaInk,
+    textAlign: 'auto',
   },
 
   unavailable: {
     ...typography.headline,
     color: colors.labnaMuted,
+    textAlign: 'auto',
   },
 
   addButton: {
@@ -313,13 +293,4 @@ const styles = StyleSheet.create({
     opacity: 0.82,
   },
 
-  textLTR: {
-    textAlign: 'left',
-    writingDirection: 'ltr',
-  },
-
-  textRTL: {
-    textAlign: 'right',
-    writingDirection: 'rtl',
-  },
 });

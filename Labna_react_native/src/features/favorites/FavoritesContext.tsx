@@ -17,6 +17,7 @@ import React, {
     favoriteProductIDs: string[];
     pendingProductIDs: string[];
     persistenceFailed: boolean;
+    isRestoring: boolean;
   
     isFavorite: (
       productID: string,
@@ -53,6 +54,9 @@ import React, {
       persistenceFailed,
       setPersistenceFailed,
     ] = useState(false);
+
+    const [isRestoring, setIsRestoring] =
+      useState(true);
   
     const favoriteIDsRef =
       useRef<string[]>([]);
@@ -74,11 +78,12 @@ import React, {
         const restoredFavorites =
           await getGuestFavorites();
   
-        if (!cancelled) {
-          setFavoriteProductIDs(
-            restoredFavorites,
-          );
-        }
+       if (!cancelled) {
+         setFavoriteProductIDs(
+           restoredFavorites,
+         );
+         setIsRestoring(false);
+       }
       }
   
       restoreFavorites();
@@ -176,8 +181,9 @@ import React, {
         value={{
           favoriteProductIDs,
           pendingProductIDs,
-          persistenceFailed,
-          isFavorite,
+           persistenceFailed,
+           isRestoring,
+           isFavorite,
           toggleFavorite,
         }}
       >

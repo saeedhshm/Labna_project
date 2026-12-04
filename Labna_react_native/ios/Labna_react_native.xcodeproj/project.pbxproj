@@ -7,25 +7,106 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		02A521F221A3B84C694E7275 /* PriceFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5DD92F74EB85A47B8D6AF4A /* PriceFormatter.swift */; };
 		0C80B921A6F3F58F76C31292 /* libPods-Labna_react_native.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-Labna_react_native.a */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		1F232978A4C16EA143A085B0 /* DeepLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA96F6BEA4C906C995680F9D /* DeepLink.swift */; };
+		25C54FC044D63A447EFDDF79 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A04AB18B2A9DB1576301B0FA /* Localizable.xcstrings */; };
+		423C30ACF8FEB7A11AB01E76 /* FeaturedProductWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 689A33A0903923A2948A502F /* FeaturedProductWidget.swift */; };
+		4255EFE7E79BA13ABF4F172D /* FeaturedProductProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A75DABFA42A0E181510D1C5 /* FeaturedProductProvider.swift */; };
+		4B716B66FBEAEFDBB1E0CF76 /* LabnaWidgetKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB19C82E6CFF21873228A73A /* LabnaWidgetKind.swift */; };
+		4D82901C18BCAEB4D2AD64A9 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BC3B2612A5B0876573BEA8C2 /* Foundation.framework */; };
+		5AE81F841069636958CB4BE0 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE024B3E3C86082E577DF341 /* AppLanguage.swift */; };
+		5E6BEB0EC1EEBAD96F3B0FA0 /* LabnaTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6DEA8BA05FDB3F8FC0417D9 /* LabnaTheme.swift */; };
+		5FF195171A28CEECADE3253F /* WidgetSharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 405F9EC3F5E37B967389CB19 /* WidgetSharedStore.swift */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		761780EF2CA45674006654EF /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EE2CA45674006654EF /* SceneDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		86772B3D8E74A2D9D986FB90 /* WidgetProductSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A559C8A11466A850F4121673 /* WidgetProductSnapshot.swift */; };
+		8BEC300E5E7224CB6FEE0818 /* WidgetProductSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A559C8A11466A850F4121673 /* WidgetProductSnapshot.swift */; };
+		8C55367DE3BA5AAD57688D07 /* LabnaWidgetBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = C50D3B670FFEE81F4D153B77 /* LabnaWidgetBridge.swift */; };
+		9B746B379D2E2EF028C98AC4 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE024B3E3C86082E577DF341 /* AppLanguage.swift */; };
+		9C46FD00DF9157F77962E9CA /* SharedLocalized.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9073CA73E50334F57FD41B47 /* SharedLocalized.swift */; };
+		A5001B4B969FF0ECD16356C4 /* LabnaWidgetBridge.m in Sources */ = {isa = PBXBuildFile; fileRef = C7C03F60B37FA8A923C907EB /* LabnaWidgetBridge.m */; };
+		A6E6F6957F0A5ACBB1AD036D /* WidgetImageCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = D89BD4EE90BDFF8E7C8B1A68 /* WidgetImageCache.swift */; };
+		AB5DDF6B0A9523E79CCB6FD9 /* WidgetSharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 405F9EC3F5E37B967389CB19 /* WidgetSharedStore.swift */; };
+		ACF0AED849B86A1105CBE55B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
+		B928EE11EE138DFEFB260D30 /* LabnaWidgetKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB19C82E6CFF21873228A73A /* LabnaWidgetKind.swift */; };
+		C1579ED557617BAFB9BA77B2 /* WidgetImageCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = D89BD4EE90BDFF8E7C8B1A68 /* WidgetImageCache.swift */; };
+		C185158B9714861FAD6770A3 /* LabnaWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2FA7DFE1D0A6934C67F5D7D2 /* LabnaWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CEB2A1978A5F369688D7A855 /* LabnaWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4910264AE9E82D048980CDC0 /* LabnaWidgetBundle.swift */; };
+		D7D460FD1194C3462F8E8A1F /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10483C917BBD02A612B8B2D0 /* AppGroup.swift */; };
+		DDBC61924EC2FCB02ECA30EF /* DeepLinkParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CD8F903A49AEDB23BA9EC32 /* DeepLinkParser.swift */; };
+		DF2FBFFF5413EAFDD15A47B4 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10483C917BBD02A612B8B2D0 /* AppGroup.swift */; };
+		E33C4E9D879448A016F27F12 /* FeaturedProductWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F61941A89108BFD84C0477CF /* FeaturedProductWidgetView.swift */; };
+		EC2C0D53B9AF08610E6F4853 /* WidgetPreviewData.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE3B788B16691D7DBF803080 /* WidgetPreviewData.swift */; };
+		F607885EB1FB9503A388FDB9 /* DeepLinkURLBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CD87682C172F2BFE19B515B /* DeepLinkURLBuilder.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		087FB00002AC09AE037C4AC0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 526B365BF36912B0DD629430;
+			remoteInfo = LabnaWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		9D5272F77F83D8209B573738 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C185158B9714861FAD6770A3 /* LabnaWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		10483C917BBD02A612B8B2D0 /* AppGroup.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppGroup.swift; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* Labna_react_native.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Labna_react_native.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = Labna_react_native/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = Labna_react_native/Info.plist; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = Labna_react_native/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		1CD8F903A49AEDB23BA9EC32 /* DeepLinkParser.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeepLinkParser.swift; sourceTree = "<group>"; };
+		2FA7DFE1D0A6934C67F5D7D2 /* LabnaWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LabnaWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		3A75DABFA42A0E181510D1C5 /* FeaturedProductProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FeaturedProductProvider.swift; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-Labna_react_native.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Labna_react_native.debug.xcconfig"; path = "Target Support Files/Pods-Labna_react_native/Pods-Labna_react_native.debug.xcconfig"; sourceTree = "<group>"; };
+		405F9EC3F5E37B967389CB19 /* WidgetSharedStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetSharedStore.swift; sourceTree = "<group>"; };
+		4910264AE9E82D048980CDC0 /* LabnaWidgetBundle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LabnaWidgetBundle.swift; sourceTree = "<group>"; };
+		4CD87682C172F2BFE19B515B /* DeepLinkURLBuilder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeepLinkURLBuilder.swift; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-Labna_react_native.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Labna_react_native.release.xcconfig"; path = "Target Support Files/Pods-Labna_react_native/Pods-Labna_react_native.release.xcconfig"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-Labna_react_native.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Labna_react_native.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5FAAF5B96D8E89CD81419598 /* Contents.json */ = {isa = PBXFileReference; includeInIndex = 1; path = Contents.json; sourceTree = "<group>"; };
+		5FC734B74091CA01140C9643 /* LabnaWidget-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "LabnaWidget-Info.plist"; sourceTree = "<group>"; };
+		689A33A0903923A2948A502F /* FeaturedProductWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FeaturedProductWidget.swift; sourceTree = "<group>"; };
+		72285738A6E31DA2C5C6B5B3 /* labna_icon_launcher.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = labna_icon_launcher.png; sourceTree = "<group>"; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = Labna_react_native/AppDelegate.swift; sourceTree = "<group>"; };
 		761780EE2CA45674006654EF /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = Labna_react_native/SceneDelegate.swift; sourceTree = "<group>"; };
+		7A79F57163069BF73CBAD89B /* Contents.json */ = {isa = PBXFileReference; includeInIndex = 1; path = Contents.json; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = Labna_react_native/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		8E3DC5A9A50433657D596DCC /* Contents.json */ = {isa = PBXFileReference; includeInIndex = 1; path = Contents.json; sourceTree = "<group>"; };
+		9073CA73E50334F57FD41B47 /* SharedLocalized.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SharedLocalized.swift; sourceTree = "<group>"; };
+		A04AB18B2A9DB1576301B0FA /* Localizable.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		A559C8A11466A850F4121673 /* WidgetProductSnapshot.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetProductSnapshot.swift; sourceTree = "<group>"; };
+		AE3B788B16691D7DBF803080 /* WidgetPreviewData.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetPreviewData.swift; sourceTree = "<group>"; };
+		BC3B2612A5B0876573BEA8C2 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS14.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		C50D3B670FFEE81F4D153B77 /* LabnaWidgetBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LabnaWidgetBridge.swift; path = Labna_react_native/LabnaWidgetBridge.swift; sourceTree = "<group>"; };
+		C7C03F60B37FA8A923C907EB /* LabnaWidgetBridge.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = LabnaWidgetBridge.m; path = Labna_react_native/LabnaWidgetBridge.m; sourceTree = "<group>"; };
+		D5DD92F74EB85A47B8D6AF4A /* PriceFormatter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceFormatter.swift; sourceTree = "<group>"; };
+		D76ACD35A75AA27E6BC097C5 /* LabnaWidget.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = LabnaWidget.entitlements; sourceTree = "<group>"; };
+		D89BD4EE90BDFF8E7C8B1A68 /* WidgetImageCache.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetImageCache.swift; sourceTree = "<group>"; };
+		DB19C82E6CFF21873228A73A /* LabnaWidgetKind.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LabnaWidgetKind.swift; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		F61941A89108BFD84C0477CF /* FeaturedProductWidgetView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FeaturedProductWidgetView.swift; sourceTree = "<group>"; };
+		F6DEA8BA05FDB3F8FC0417D9 /* LabnaTheme.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LabnaTheme.swift; sourceTree = "<group>"; };
+		FA96F6BEA4C906C995680F9D /* DeepLink.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeepLink.swift; sourceTree = "<group>"; };
+		FE024B3E3C86082E577DF341 /* AppLanguage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppLanguage.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -34,6 +115,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				0C80B921A6F3F58F76C31292 /* libPods-Labna_react_native.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EF2D45420C28627C35CC08B8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4D82901C18BCAEB4D2AD64A9 /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -49,6 +138,8 @@
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
 				13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */,
+				C50D3B670FFEE81F4D153B77 /* LabnaWidgetBridge.swift */,
+				C7C03F60B37FA8A923C907EB /* LabnaWidgetBridge.m */,
 			);
 			name = Labna_react_native;
 			sourceTree = "<group>";
@@ -58,8 +149,72 @@
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
 				5DCACB8F33CDC322A6C60F78 /* libPods-Labna_react_native.a */,
+				463A75359DA0323A692FF367 /* iOS */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		43DB33E3BAB608DD9056EA41 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				F6DEA8BA05FDB3F8FC0417D9 /* LabnaTheme.swift */,
+			);
+			name = DesignSystem;
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		463A75359DA0323A692FF367 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				BC3B2612A5B0876573BEA8C2 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		5376A07E3BF2DDA0C30DBF25 /* LabnaShared */ = {
+			isa = PBXGroup;
+			children = (
+				ECE7D3875D8DFFAF49109B24 /* DeepLink */,
+				43DB33E3BAB608DD9056EA41 /* DesignSystem */,
+				6843C41FB720AF2DC19AB031 /* Formatting */,
+				9A0316C7976CBC68637C6A35 /* Localization */,
+				A85FA190282D3727C7549C33 /* Widget */,
+			);
+			name = LabnaShared;
+			path = LabnaShared;
+			sourceTree = "<group>";
+		};
+		5C2B8CE579CBA4F8E027008E /* LabnaLauncherLogo.imageset */ = {
+			isa = PBXGroup;
+			children = (
+				8E3DC5A9A50433657D596DCC /* Contents.json */,
+				72285738A6E31DA2C5C6B5B3 /* labna_icon_launcher.png */,
+			);
+			name = LabnaLauncherLogo.imageset;
+			path = LabnaLauncherLogo.imageset;
+			sourceTree = "<group>";
+		};
+		6843C41FB720AF2DC19AB031 /* Formatting */ = {
+			isa = PBXGroup;
+			children = (
+				D5DD92F74EB85A47B8D6AF4A /* PriceFormatter.swift */,
+			);
+			name = Formatting;
+			path = Formatting;
+			sourceTree = "<group>";
+		};
+		79205927C40CE760A3245748 /* LabnaWidget */ = {
+			isa = PBXGroup;
+			children = (
+				C0FB285AB38D7DEF82FB59DA /* Assets.xcassets */,
+				689A33A0903923A2948A502F /* FeaturedProductWidget.swift */,
+				F61941A89108BFD84C0477CF /* FeaturedProductWidgetView.swift */,
+				4910264AE9E82D048980CDC0 /* LabnaWidgetBundle.swift */,
+				A04AB18B2A9DB1576301B0FA /* Localizable.xcstrings */,
+				AE3B788B16691D7DBF803080 /* WidgetPreviewData.swift */,
+			);
+			name = LabnaWidget;
+			path = LabnaWidget;
 			sourceTree = "<group>";
 		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
@@ -77,6 +232,10 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
+				5376A07E3BF2DDA0C30DBF25 /* LabnaShared */,
+				79205927C40CE760A3245748 /* LabnaWidget */,
+				5FC734B74091CA01140C9643 /* LabnaWidget-Info.plist */,
+				D76ACD35A75AA27E6BC097C5 /* LabnaWidget.entitlements */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -87,8 +246,33 @@
 			isa = PBXGroup;
 			children = (
 				13B07F961A680F5B00A75B9A /* Labna_react_native.app */,
+				2FA7DFE1D0A6934C67F5D7D2 /* LabnaWidget.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		9A0316C7976CBC68637C6A35 /* Localization */ = {
+			isa = PBXGroup;
+			children = (
+				FE024B3E3C86082E577DF341 /* AppLanguage.swift */,
+				9073CA73E50334F57FD41B47 /* SharedLocalized.swift */,
+			);
+			name = Localization;
+			path = Localization;
+			sourceTree = "<group>";
+		};
+		A85FA190282D3727C7549C33 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				10483C917BBD02A612B8B2D0 /* AppGroup.swift */,
+				3A75DABFA42A0E181510D1C5 /* FeaturedProductProvider.swift */,
+				DB19C82E6CFF21873228A73A /* LabnaWidgetKind.swift */,
+				D89BD4EE90BDFF8E7C8B1A68 /* WidgetImageCache.swift */,
+				A559C8A11466A850F4121673 /* WidgetProductSnapshot.swift */,
+				405F9EC3F5E37B967389CB19 /* WidgetSharedStore.swift */,
+			);
+			name = Widget;
+			path = Widget;
 			sourceTree = "<group>";
 		};
 		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
@@ -98,6 +282,37 @@
 				5709B34CF0A7D63546082F79 /* Pods-Labna_react_native.release.xcconfig */,
 			);
 			path = Pods;
+			sourceTree = "<group>";
+		};
+		C0FB285AB38D7DEF82FB59DA /* Assets.xcassets */ = {
+			isa = PBXGroup;
+			children = (
+				F941C2AB1E1B8E84737D70B1 /* AccentColor.colorset */,
+				5FAAF5B96D8E89CD81419598 /* Contents.json */,
+				5C2B8CE579CBA4F8E027008E /* LabnaLauncherLogo.imageset */,
+			);
+			name = Assets.xcassets;
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		};
+		ECE7D3875D8DFFAF49109B24 /* DeepLink */ = {
+			isa = PBXGroup;
+			children = (
+				FA96F6BEA4C906C995680F9D /* DeepLink.swift */,
+				1CD8F903A49AEDB23BA9EC32 /* DeepLinkParser.swift */,
+				4CD87682C172F2BFE19B515B /* DeepLinkURLBuilder.swift */,
+			);
+			name = DeepLink;
+			path = DeepLink;
+			sourceTree = "<group>";
+		};
+		F941C2AB1E1B8E84737D70B1 /* AccentColor.colorset */ = {
+			isa = PBXGroup;
+			children = (
+				7A79F57163069BF73CBAD89B /* Contents.json */,
+			);
+			name = AccentColor.colorset;
+			path = AccentColor.colorset;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -114,15 +329,34 @@
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
 				00EEFC60759A1932668264C0 /* [CP] Embed Pods Frameworks */,
 				E235C05ADACE081382539298 /* [CP] Copy Pods Resources */,
+				9D5272F77F83D8209B573738 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A5D82215AF178804AD37311C /* PBXTargetDependency */,
 			);
 			name = Labna_react_native;
 			productName = Labna_react_native;
 			productReference = 13B07F961A680F5B00A75B9A /* Labna_react_native.app */;
 			productType = "com.apple.product-type.application";
+		};
+		526B365BF36912B0DD629430 /* LabnaWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AFCA5E0E295F1328BE48D911 /* Build configuration list for PBXNativeTarget "LabnaWidget" */;
+			buildPhases = (
+				50F2999840265754FCC3C909 /* Sources */,
+				EF2D45420C28627C35CC08B8 /* Frameworks */,
+				981F59082DAAC612650B2810 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LabnaWidget;
+			productName = LabnaWidget;
+			productReference = 2FA7DFE1D0A6934C67F5D7D2 /* LabnaWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -144,6 +378,7 @@
 			knownRegions = (
 				en,
 				Base,
+				ar,
 			);
 			mainGroup = 83CBB9F61A601CBA00E9B192;
 			productRefGroup = 83CBBA001A601CBA00E9B192 /* Products */;
@@ -151,6 +386,7 @@
 			projectRoot = "";
 			targets = (
 				13B07F861A680F5B00A75B9A /* Labna_react_native */,
+				526B365BF36912B0DD629430 /* LabnaWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -162,6 +398,15 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				ACF0AED849B86A1105CBE55B /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		981F59082DAAC612650B2810 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				25C54FC044D63A447EFDDF79 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -249,10 +494,51 @@
 			files = (
 				761780ED2CA45674006654EE /* AppDelegate.swift in Sources */,
 				761780EF2CA45674006654EF /* SceneDelegate.swift in Sources */,
+				5AE81F841069636958CB4BE0 /* AppLanguage.swift in Sources */,
+				DF2FBFFF5413EAFDD15A47B4 /* AppGroup.swift in Sources */,
+				4B716B66FBEAEFDBB1E0CF76 /* LabnaWidgetKind.swift in Sources */,
+				A6E6F6957F0A5ACBB1AD036D /* WidgetImageCache.swift in Sources */,
+				8BEC300E5E7224CB6FEE0818 /* WidgetProductSnapshot.swift in Sources */,
+				5FF195171A28CEECADE3253F /* WidgetSharedStore.swift in Sources */,
+				8C55367DE3BA5AAD57688D07 /* LabnaWidgetBridge.swift in Sources */,
+				A5001B4B969FF0ECD16356C4 /* LabnaWidgetBridge.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		50F2999840265754FCC3C909 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1F232978A4C16EA143A085B0 /* DeepLink.swift in Sources */,
+				DDBC61924EC2FCB02ECA30EF /* DeepLinkParser.swift in Sources */,
+				F607885EB1FB9503A388FDB9 /* DeepLinkURLBuilder.swift in Sources */,
+				5E6BEB0EC1EEBAD96F3B0FA0 /* LabnaTheme.swift in Sources */,
+				02A521F221A3B84C694E7275 /* PriceFormatter.swift in Sources */,
+				9B746B379D2E2EF028C98AC4 /* AppLanguage.swift in Sources */,
+				9C46FD00DF9157F77962E9CA /* SharedLocalized.swift in Sources */,
+				D7D460FD1194C3462F8E8A1F /* AppGroup.swift in Sources */,
+				4255EFE7E79BA13ABF4F172D /* FeaturedProductProvider.swift in Sources */,
+				B928EE11EE138DFEFB260D30 /* LabnaWidgetKind.swift in Sources */,
+				C1579ED557617BAFB9BA77B2 /* WidgetImageCache.swift in Sources */,
+				86772B3D8E74A2D9D986FB90 /* WidgetProductSnapshot.swift in Sources */,
+				AB5DDF6B0A9523E79CCB6FD9 /* WidgetSharedStore.swift in Sources */,
+				423C30ACF8FEB7A11AB01E76 /* FeaturedProductWidget.swift in Sources */,
+				E33C4E9D879448A016F27F12 /* FeaturedProductWidgetView.swift in Sources */,
+				CEB2A1978A5F369688D7A855 /* LabnaWidgetBundle.swift in Sources */,
+				EC2C0D53B9AF08610E6F4853 /* WidgetPreviewData.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A5D82215AF178804AD37311C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = LabnaWidget;
+			target = 526B365BF36912B0DD629430 /* LabnaWidget */;
+			targetProxy = 087FB00002AC09AE037C4AC0 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
@@ -261,6 +547,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Labna_react_native/Labna_react_native.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Labna_react_native/Info.plist;
@@ -275,7 +562,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.saeed.Labna;
 				PRODUCT_NAME = Labna_react_native;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -291,6 +578,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Labna_react_native/Labna_react_native.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = Labna_react_native/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
@@ -304,7 +592,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.saeed.Labna;
 				PRODUCT_NAME = Labna_react_native;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_VERSION = 5.0;
@@ -374,6 +662,10 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				OTHER_CFLAGS = (
+					"$(inherited)",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
+				);
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(OTHER_CFLAGS)",
 					"-DFOLLY_NO_CONFIG",
@@ -381,8 +673,13 @@
 					"-DFOLLY_USE_LIBCPP=1",
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
 				);
+				PODFILE_DIR = "$(SRCROOT)";
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
+				USE_HERMES = true;
 			};
 			name = Debug;
 		};
@@ -439,6 +736,10 @@
 					"\"$(inherited)\"",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
+				OTHER_CFLAGS = (
+					"$(inherited)",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
+				);
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(OTHER_CFLAGS)",
 					"-DFOLLY_NO_CONFIG",
@@ -446,11 +747,74 @@
 					"-DFOLLY_USE_LIBCPP=1",
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
 				);
+				PODFILE_DIR = "$(SRCROOT)";
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
+				USE_HERMES = true;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
+		};
+		DC53E4A8D2C5BFC7C4541D09 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = LabnaWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "LabnaWidget-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.saeed.Labna.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E3988F42494F0C805E2568AB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = LabnaWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "LabnaWidget-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.saeed.Labna.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
 		};
 /* End XCBuildConfiguration section */
 
@@ -469,6 +833,15 @@
 			buildConfigurations = (
 				83CBBA201A601CBA00E9B192 /* Debug */,
 				83CBBA211A601CBA00E9B192 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AFCA5E0E295F1328BE48D911 /* Build configuration list for PBXNativeTarget "LabnaWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DC53E4A8D2C5BFC7C4541D09 /* Release */,
+				E3988F42494F0C805E2568AB /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

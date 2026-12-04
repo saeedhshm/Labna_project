@@ -1,11 +1,6 @@
-import React, {
-    useEffect,
-    useRef,
-  } from 'react';
+import React from 'react';
   
   import {
-    Animated,
-    Easing,
     Keyboard,
     Pressable,
     StyleSheet,
@@ -29,7 +24,6 @@ import React, {
   } from '@src/components/forms';
   
   import {
-    animations,
     colors,
     sizes,
     spacing,
@@ -57,33 +51,9 @@ import React, {
     onCollapseSearch,
   }: HomeHeaderProps) {
     const { t, i18n } = useTranslation();
-  
+
     const isArabic =
-      i18n.resolvedLanguage === 'ar';
-  
-    const entryProgress = useRef(
-      new Animated.Value(1),
-    ).current;
-  
-    useEffect(() => {
-      entryProgress.setValue(0);
-  
-      Animated.timing(
-        entryProgress,
-        {
-          toValue: 1,
-          duration:
-            animations.searchTransitionDuration,
-          easing: Easing.inOut(
-            Easing.ease,
-          ),
-          useNativeDriver: true,
-        },
-      ).start();
-    }, [
-      entryProgress,
-      searchExpanded,
-    ]);
+      i18n.resolvedLanguage?.startsWith('ar');
   
     function closeSearch() {
       Keyboard.dismiss();
@@ -92,115 +62,133 @@ import React, {
     }
   
     return (
-      <Animated.View
-        style={[
-          styles.header,
-  
-          isArabic
-            ? styles.headerRTL
-            : styles.headerLTR,
-  
-          {
-            opacity: entryProgress,
-  
-            transform: [
-              {
-                translateY:
-                  entryProgress.interpolate({
-                    inputRange: [0, 1],
-                    outputRange: [-8, 0],
-                  }),
-              },
-            ],
-          },
-        ]}
-      >
+      <View style={styles.header}>
         {searchExpanded ? (
-          <>
-            <LabnaSearchField
-              value={searchText}
-              autoFocus
-              onChangeText={
-                onSearchTextChange
-              }
-            />
-  
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t(
-                'action.close',
-              )}
-              hitSlop={4}
-              onPress={closeSearch}
-              style={({ pressed }) => [
-                styles.circleButton,
-  
-                pressed
-                  ? styles.circleButtonPressed
-                  : undefined,
-              ]}
-            >
-              <Ionicons
-                accessible={false}
-                name="close"
-                size={22}
-                color={colors.labnaInk}
+          isArabic ? (
+            <>
+              <CloseButton
+                label={t('action.close')}
+                onPress={closeSearch}
               />
-            </Pressable>
-          </>
+              <LabnaSearchField
+                value={searchText}
+                autoFocus
+                onChangeText={onSearchTextChange}
+              />
+            </>
+          ) : (
+            <>
+              <LabnaSearchField
+                value={searchText}
+                autoFocus
+                onChangeText={onSearchTextChange}
+              />
+              <CloseButton
+                label={t('action.close')}
+                onPress={closeSearch}
+              />
+            </>
+          )
         ) : (
-          <>
-            <LabnaLogo />
-  
-            <View style={styles.spacer} />
-  
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t(
-                'search.prompt',
-              )}
-              testID="home.search.open"
-              hitSlop={4}
-              onPress={onExpandSearch}
-              style={({ pressed }) => [
-                styles.circleButton,
-  
-                pressed
-                  ? styles.circleButtonPressed
-                  : undefined,
-              ]}
-            >
-              <Ionicons
-                accessible={false}
-                name="search"
-                size={21}
-                color={colors.labnaInk}
+          isArabic ? (
+            <>
+              <SearchButton
+                label={t('search.prompt')}
+                onPress={onExpandSearch}
               />
-            </Pressable>
-          </>
+              <View style={styles.spacer} />
+              <LabnaLogo />
+            </>
+          ) : (
+            <>
+              <LabnaLogo />
+              <View style={styles.spacer} />
+              <SearchButton
+                label={t('search.prompt')}
+                onPress={onExpandSearch}
+              />
+            </>
+          )
         )}
-      </Animated.View>
+      </View>
     );
+  }
+
+  type HeaderButtonProps = {
+    label: string;
+    onPress: () => void;
+  };
+
+  function SearchButton({
+    label,
+    onPress,
+  }: HeaderButtonProps) {
+    return (
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={label}
+        testID="home.search.open"
+        hitSlop={4}
+        onPress={onPress}
+        style={headerButtonStyle}
+      >
+        <Ionicons
+          accessible={false}
+          name="search"
+          size={21}
+          color={colors.labnaInk}
+        />
+      </Pressable>
+    );
+  }
+
+  function CloseButton({
+    label,
+    onPress,
+  }: HeaderButtonProps) {
+    return (
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={label}
+        hitSlop={4}
+        onPress={onPress}
+        style={headerButtonStyle}
+      >
+        <Ionicons
+          accessible={false}
+          name="close"
+          size={22}
+          color={colors.labnaInk}
+        />
+      </Pressable>
+    );
+  }
+
+  function headerButtonStyle({
+    pressed,
+  }: {
+    pressed: boolean;
+  }) {
+    return [
+      styles.circleButton,
+      pressed
+        ? styles.circleButtonPressed
+        : undefined,
+    ];
   }
   
   const styles = StyleSheet.create({
-    header: {
+  header: {
       width: '100%',
       minHeight:
         sizes.buttonMinimumHeight,
   
-      alignItems: 'center',
-      gap: spacing.small,
+    alignItems: 'center',
+    flexDirection: 'row',
+    direction: 'ltr',
+    gap: spacing.small,
   
       paddingHorizontal: spacing.large,
-    },
-  
-    headerLTR: {
-      flexDirection: 'row',
-    },
-  
-    headerRTL: {
-      flexDirection: 'row-reverse',
     },
   
     spacer: {

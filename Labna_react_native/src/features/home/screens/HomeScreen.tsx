@@ -5,6 +5,7 @@ import React, {
   
   import {
     Linking,
+    Pressable,
     RefreshControl,
     ScrollView,
     StyleSheet,
@@ -36,6 +37,7 @@ import React, {
   import {
     BannerCarousel,
     CategoryCard,
+    ProductCard,
     ProductGrid,
   } from '@src/components/catalog';
   
@@ -49,6 +51,10 @@ import React, {
   import {
     useCatalog,
   } from '@src/features/catalog/CatalogContext';
+
+  import {
+    useRecentlyViewed,
+  } from '@src/features/recentlyViewed/RecentlyViewedContext';
   
   import {
     searchProducts,
@@ -100,6 +106,9 @@ import React, {
       refreshErrorIsOffline,
       reload,
     } = useCatalog();
+
+    const recentlyViewed =
+      useRecentlyViewed();
   
     const [searchText, setSearchText] =
       useState('');
@@ -110,7 +119,7 @@ import React, {
     ] = useState(false);
   
     const language: AppLanguage =
-      i18n.resolvedLanguage === 'ar'
+      i18n.resolvedLanguage?.startsWith('ar')
         ? 'ar'
         : 'en';
   
@@ -155,6 +164,29 @@ import React, {
         snapshot,
       ],
     );
+
+    const recentProducts = useMemo(() => {
+      if (!snapshot) {
+        return [];
+      }
+
+      const productsByID = new Map(
+        snapshot.products.map(product => [
+          product.id,
+          product,
+        ]),
+      );
+
+      return recentlyViewed.productIDs
+        .map(productID =>
+          productsByID.get(productID),
+        )
+        .filter(
+          (product): product is Product =>
+            Boolean(product),
+        )
+        .slice(0, 8);
+    }, [recentlyViewed.productIDs, snapshot]);
   
     if (
       isInitialLoading &&
@@ -167,7 +199,12 @@ import React, {
             'left',
             'right',
           ]}
-          style={styles.screen}
+          style={[
+            styles.screen,
+            isArabic
+              ? styles.screenRTL
+              : styles.screenLTR,
+          ]}
         >
           <LoadingState
             title={t('data.loading')}
@@ -184,7 +221,12 @@ import React, {
             'left',
             'right',
           ]}
-          style={styles.screen}
+          style={[
+            styles.screen,
+            isArabic
+              ? styles.screenRTL
+              : styles.screenLTR,
+          ]}
         >
           <ErrorState
             title={t(
@@ -210,7 +252,12 @@ import React, {
             'left',
             'right',
           ]}
-          style={styles.screen}
+          style={[
+            styles.screen,
+            isArabic
+              ? styles.screenRTL
+              : styles.screenLTR,
+          ]}
         >
           <LoadingState
             title={t('data.loading')}
@@ -319,7 +366,12 @@ import React, {
           'left',
           'right',
         ]}
-        style={styles.screen}
+        style={[
+          styles.screen,
+          isArabic
+            ? styles.screenRTL
+            : styles.screenLTR,
+        ]}
       >
         {refreshError &&
         refreshErrorIsOffline ? (
@@ -374,7 +426,6 @@ import React, {
               products={
                 searchResults
               }
-              isArabic={isArabic}
               emptyTitle={t(
                 'search.empty.title',
               )}
@@ -417,9 +468,6 @@ import React, {
                     title={t(
                       'home.categories',
                     )}
-                    isArabic={
-                      isArabic
-                    }
                   />
   
                   <ScrollView
@@ -462,15 +510,83 @@ import React, {
                   </ScrollView>
                 </View>
               ) : null}
+
+              {recentProducts.length > 0 ? (
+                <View
+                  testID="recentlyViewed.section"
+                  style={styles.recentSection}
+                >
+                  <View style={styles.recentHeading}>
+                    <Text
+                      style={[
+                        styles.sectionTitle,
+                        styles.recentTitle,
+                      ]}
+                    >
+                      {t('recentlyViewed.title')}
+                    </Text>
+
+                    <Pressable
+                      accessibilityRole="button"
+                      testID="recentlyViewed.viewAll"
+                      onPress={() => {
+                        navigation.navigate(
+                          'RecentlyViewed',
+                        );
+                      }}
+                      style={({ pressed }) => [
+                        styles.viewAllButton,
+                        pressed
+                          ? styles.viewAllPressed
+                          : undefined,
+                      ]}
+                    >
+                      <Text style={styles.viewAllText}>
+                        {t(
+                          'recentlyViewed.viewAll',
+                        )}
+                      </Text>
+                    </Pressable>
+                  </View>
+
+                  <ScrollView
+                    horizontal
+                    nestedScrollEnabled
+                    showsHorizontalScrollIndicator={
+                      false
+                    }
+                    contentContainerStyle={[
+                      styles.recentList,
+                      isArabic
+                        ? styles.rowRTL
+                        : styles.rowLTR,
+                    ]}
+                  >
+                    {recentProducts.map(product => (
+                      <View
+                        key={product.id}
+                        style={styles.recentCard}
+                      >
+                        <ProductCard
+                          product={product}
+                          onOpen={() => {
+                            openProduct(product);
+                          }}
+                          onQuickAdd={() => {
+                            openQuickAdd(product);
+                          }}
+                        />
+                      </View>
+                    ))}
+                  </ScrollView>
+                </View>
+              ) : null}
   
               <View style={styles.section}>
                 <SectionTitle
                   title={t(
                     'home.featured',
                   )}
-                  isArabic={
-                    isArabic
-                  }
                 />
   
                 <ProductGrid
@@ -492,7 +608,6 @@ import React, {
   
   type SearchContentProps = {
     products: Product[];
-    isArabic: boolean;
   
     emptyTitle: string;
     emptyMessage: string;
@@ -512,7 +627,6 @@ import React, {
   
   function SearchContent({
     products,
-    isArabic,
     emptyTitle,
     emptyMessage,
     clearTitle,
@@ -539,7 +653,6 @@ import React, {
       <View style={styles.section}>
         <SectionTitle
           title={resultsTitle}
-          isArabic={isArabic}
         />
   
         <ProductGrid
@@ -553,33 +666,31 @@ import React, {
   
   type SectionTitleProps = {
     title: string;
-    isArabic: boolean;
   };
   
   function SectionTitle({
     title,
-    isArabic,
   }: SectionTitleProps) {
     return (
-      <Text
-        style={[
-          styles.sectionTitle,
-  
-          isArabic
-            ? styles.textRTL
-            : styles.textLTR,
-        ]}
-      >
+      <Text style={styles.sectionTitle}>
         {title}
       </Text>
     );
   }
   
   const styles = StyleSheet.create({
-    screen: {
-      flex: 1,
-      backgroundColor: colors.cream25,
-    },
+  screen: {
+    flex: 1,
+    backgroundColor: colors.cream25,
+  },
+
+  screenLTR: {
+    direction: 'ltr',
+  },
+
+  screenRTL: {
+    direction: 'rtl',
+  },
   
     scrollContent: {
       paddingTop: spacing.medium,
@@ -593,11 +704,54 @@ import React, {
       paddingHorizontal:
         spacing.large,
     },
-  
-    sectionTitle: {
-      ...typography.brand,
-      color: colors.labnaInk,
+
+    recentSection: {
+      gap: spacing.medium,
     },
+
+    recentHeading: {
+      flexDirection: 'row',
+      alignItems: 'baseline',
+      gap: spacing.medium,
+      paddingHorizontal: spacing.large,
+    },
+
+    recentTitle: {
+      width: 'auto',
+      flex: 1,
+    },
+
+    viewAllButton: {
+      minHeight: sizes.minimumTouchTarget,
+      flexShrink: 0,
+      justifyContent: 'center',
+    },
+
+    viewAllPressed: {
+      opacity: 0.65,
+    },
+
+    viewAllText: {
+      ...typography.headline,
+      color: colors.labnaGreen,
+      textAlign: 'auto',
+    },
+
+    recentList: {
+      gap: spacing.medium,
+      paddingHorizontal: spacing.large,
+    },
+
+    recentCard: {
+      width: sizes.recentlyViewedCardWidth,
+    },
+
+  sectionTitle: {
+    ...typography.brand,
+    width: '100%',
+    color: colors.labnaInk,
+    textAlign: 'auto',
+  },
   
     categoryList: {
       gap: spacing.medium,
@@ -612,9 +766,9 @@ import React, {
       flexDirection: 'row',
     },
   
-    rowRTL: {
-      flexDirection: 'row-reverse',
-    },
+  rowRTL: {
+    flexDirection: 'row',
+  },
   
     emptySearch: {
       minHeight: 330,
@@ -625,13 +779,4 @@ import React, {
       borderRadius: 24,
     },
   
-    textLTR: {
-      textAlign: 'left',
-      writingDirection: 'ltr',
-    },
-  
-    textRTL: {
-      textAlign: 'right',
-      writingDirection: 'rtl',
-    },
   });

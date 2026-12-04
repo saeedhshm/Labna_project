@@ -29,6 +29,23 @@ import {
 } from '@src/features/favorites/FavoritesContext';
 
 import {
+  CartProvider,
+  CartValidationProvider,
+} from '@src/features/cart';
+
+import {
+  RecentlyViewedProvider,
+} from '@src/features/recentlyViewed';
+
+import {
+  AddressesProvider,
+} from '@src/features/addresses';
+
+import {
+  OrdersProvider,
+} from '@src/features/orders';
+
+import {
   initializeI18n,
 } from '@src/i18n';
 
@@ -70,11 +87,21 @@ function App() {
           />
 
           {i18nReady ? (
-             <FavoritesProvider>
-             <CatalogProvider>
-               <RootNavigator />
-             </CatalogProvider>
-           </FavoritesProvider>
+            <FavoritesProvider>
+              <CatalogProvider>
+                <RecentlyViewedProvider>
+                  <AddressesProvider>
+                    <OrdersProvider>
+                      <CartProvider>
+                        <CartValidationProvider>
+                          <RootNavigator />
+                        </CartValidationProvider>
+                      </CartProvider>
+                    </OrdersProvider>
+                  </AddressesProvider>
+                </RecentlyViewedProvider>
+              </CatalogProvider>
+            </FavoritesProvider>
           ) : (
             <View
               style={styles.initializing}

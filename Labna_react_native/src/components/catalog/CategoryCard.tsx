@@ -46,7 +46,7 @@ export function CategoryCard({
   const { i18n } = useTranslation();
 
   const language: AppLanguage =
-    i18n.resolvedLanguage === 'ar'
+    i18n.resolvedLanguage?.startsWith('ar')
       ? 'ar'
       : 'en';
 
@@ -78,12 +78,7 @@ export function CategoryCard({
 
       <Text
         numberOfLines={2}
-        style={[
-          styles.name,
-          language === 'ar'
-            ? styles.textRTL
-            : styles.textLTR,
-        ]}
+        style={styles.name}
       >
         {name}
       </Text>
@@ -115,16 +110,7 @@ const styles = StyleSheet.create({
     minHeight:
       typography.headline.lineHeight * 2,
     color: colors.labnaInk,
-  },
-
-  textLTR: {
-    textAlign: 'left',
-    writingDirection: 'ltr',
-  },
-
-  textRTL: {
-    textAlign: 'right',
-    writingDirection: 'rtl',
+    textAlign: 'auto',
   },
 
   pressed: {

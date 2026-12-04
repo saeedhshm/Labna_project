@@ -28,8 +28,16 @@ import type {
   Product,
 } from '@src/api/contracts/catalog';
 
+import {
+  loadBundledCatalogSnapshot,
+} from './bundledCatalog';
+import {
+  publishFeaturedProductWidget,
+} from './widgetPublisher';
+
 const CATALOG_CACHE_KEY =
   'labna.catalog.snapshot.v1';
+const CACHE_FRESHNESS_MS = 60 * 60 * 1000;
 
 type CatalogCache = {
   version: 1;
@@ -44,8 +52,16 @@ export type CatalogSnapshot = {
   branches: Branch[];
 };
 
+export type CatalogSource =
+  | 'remote'
+  | 'freshCache'
+  | 'staleCache'
+  | 'bundled';
+
 type CatalogContextValue = {
   snapshot: CatalogSnapshot | null;
+  source: CatalogSource | null;
+  savedAt: string | null;
   refreshErrorIsOffline: boolean;
   isInitialLoading: boolean;
   isRefreshing: boolean;
@@ -197,7 +213,7 @@ function isOfflineError(
   );
 }
 async function readCatalogCache():
-Promise<CatalogSnapshot | null> {
+Promise<CatalogCache | null> {
   try {
     const storedValue =
       await AsyncStorage.getItem(
@@ -215,6 +231,10 @@ Promise<CatalogSnapshot | null> {
 
     if (
       parsedValue.version !== 1 ||
+      typeof parsedValue.savedAt !== 'string' ||
+      !Number.isFinite(
+        Date.parse(parsedValue.savedAt),
+      ) ||
       !isCatalogSnapshot(
         parsedValue.snapshot,
       )
@@ -222,7 +242,7 @@ Promise<CatalogSnapshot | null> {
       return null;
     }
 
-    return parsedValue.snapshot;
+    return parsedValue as CatalogCache;
   } catch {
     return null;
   }
@@ -230,10 +250,11 @@ Promise<CatalogSnapshot | null> {
 
 async function writeCatalogCache(
   snapshot: CatalogSnapshot,
-): Promise<void> {
+): Promise<string> {
+  const savedAt = new Date().toISOString();
   const cache: CatalogCache = {
     version: 1,
-    savedAt: new Date().toISOString(),
+    savedAt,
     snapshot,
   };
 
@@ -248,6 +269,15 @@ async function writeCatalogCache(
      * the live catalog from being displayed.
      */
   }
+
+  return savedAt;
+}
+
+function cacheSource(savedAt: string): CatalogSource {
+  return Date.now() - Date.parse(savedAt) <=
+    CACHE_FRESHNESS_MS
+    ? 'freshCache'
+    : 'staleCache';
 }
 
 function getErrorMessage(
@@ -274,7 +304,7 @@ export function CatalogProvider({
   ] = useState(false);
 
   const locale: Locale =
-    i18n.resolvedLanguage === 'ar'
+    i18n.resolvedLanguage?.startsWith('ar')
       ? 'ar'
       : 'en';
 
@@ -284,6 +314,11 @@ export function CatalogProvider({
   ] = useState<CatalogSnapshot | null>(
     null,
   );
+
+  const [source, setSource] =
+    useState<CatalogSource | null>(null);
+  const [savedAt, setSavedAt] =
+    useState<string | null>(null);
 
   const [
     isInitialLoading,
@@ -335,6 +370,15 @@ export function CatalogProvider({
   }, []);
 
   useEffect(() => {
+    if (snapshot) {
+      publishFeaturedProductWidget(
+        snapshot.products,
+        locale,
+      );
+    }
+  }, [locale, snapshot]);
+
+  useEffect(() => {
     const controller =
       new AbortController();
 
@@ -344,7 +388,7 @@ export function CatalogProvider({
       setError(null);
       setRefreshError(null);
 
-      const cachedSnapshot =
+      const cached =
         await readCatalogCache();
 
       if (
@@ -354,12 +398,28 @@ export function CatalogProvider({
         return;
       }
 
-      if (cachedSnapshot) {
-        setSnapshot(cachedSnapshot);
+      let bootstrapSnapshot:
+        CatalogSnapshot | null = null;
+
+      if (cached) {
+        bootstrapSnapshot = cached.snapshot;
+        setSnapshot(cached.snapshot);
+        setSource(cacheSource(cached.savedAt));
+        setSavedAt(cached.savedAt);
         setIsInitialLoading(false);
         setIsRefreshing(true);
       } else {
-        setIsInitialLoading(true);
+        try {
+          bootstrapSnapshot =
+            loadBundledCatalogSnapshot();
+          setSnapshot(bootstrapSnapshot);
+          setSource('bundled');
+          setSavedAt(null);
+          setIsInitialLoading(false);
+          setIsRefreshing(true);
+        } catch {
+          setIsInitialLoading(true);
+        }
       }
 
       try {
@@ -377,10 +437,13 @@ export function CatalogProvider({
         }
 
         setSnapshot(remoteSnapshot);
+        setSource('remote');
 
-        await writeCatalogCache(
+        const remoteSavedAt =
+          await writeCatalogCache(
           remoteSnapshot,
         );
+        setSavedAt(remoteSavedAt);
       } catch (loadError) {
         if (
           cancelled ||
@@ -393,7 +456,7 @@ export function CatalogProvider({
           getErrorMessage(loadError);
 
         if (
-          cachedSnapshot ||
+          bootstrapSnapshot ||
           snapshotRef.current
         ) {
           setRefreshErrorIsOffline(
@@ -446,10 +509,13 @@ export function CatalogProvider({
         }
 
         setSnapshot(remoteSnapshot);
+        setSource('remote');
 
-        await writeCatalogCache(
+        const remoteSavedAt =
+          await writeCatalogCache(
           remoteSnapshot,
         );
+        setSavedAt(remoteSavedAt);
       } catch (reloadError) {
         if (!mountedRef.current) {
           return;
@@ -479,6 +545,8 @@ export function CatalogProvider({
 
   const value: CatalogContextValue = {
     snapshot,
+    source,
+    savedAt,
     isInitialLoading,
     isRefreshing,
     error,

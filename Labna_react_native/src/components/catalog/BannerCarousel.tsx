@@ -3,7 +3,7 @@ import React, {
     useRef,
     useState,
   } from 'react';
-  
+
   import {
     AccessibilityInfo,
     AppState,
@@ -14,7 +14,7 @@ import React, {
     useWindowDimensions,
     View,
   } from 'react-native';
-  
+
   import type {
     AppStateStatus,
     ListRenderItemInfo
@@ -83,13 +83,10 @@ AppStateStatus {
     const { width } =
       useWindowDimensions();
   
-    const language: AppLanguage =
-      i18n.resolvedLanguage === 'ar'
+  const language: AppLanguage =
+      i18n.resolvedLanguage?.startsWith('ar')
         ? 'ar'
         : 'en';
-  
-    const isArabic =
-      language === 'ar';
   
     const listRef =
       useRef<FlatList<Banner>>(null);
@@ -250,37 +247,19 @@ AppStateStatus {
             }}
             style={styles.gradient}
           >
-            <View
-              style={[
-                styles.textContainer,
-  
-                isArabic
-                  ? styles.textContainerRTL
-                  : styles.textContainerLTR,
-              ]}
+          <View
+            style={styles.textContainer}
             >
-              <Text
-                numberOfLines={2}
-                style={[
-                  styles.title,
-  
-                  isArabic
-                    ? styles.textRTL
-                    : styles.textLTR,
-                ]}
+            <Text
+              numberOfLines={2}
+              style={styles.title}
               >
                 {title}
               </Text>
   
-              <Text
-                numberOfLines={2}
-                style={[
-                  styles.subtitle,
-  
-                  isArabic
-                    ? styles.textRTL
-                    : styles.textLTR,
-                ]}
+            <Text
+              numberOfLines={2}
+              style={styles.subtitle}
               >
                 {subtitle}
               </Text>
@@ -300,10 +279,9 @@ AppStateStatus {
         ]}
       >
         <FlatList
-          ref={listRef}
-          horizontal
-          pagingEnabled
-          inverted={isArabic}
+        ref={listRef}
+        horizontal
+        pagingEnabled
           bounces={false}
           showsHorizontalScrollIndicator={
             false
@@ -352,13 +330,9 @@ AppStateStatus {
         {banners.length > 1 ? (
           <View
             pointerEvents="none"
-            style={[
-              styles.pageIndicator,
-  
-              isArabic
-                ? styles.pageIndicatorRTL
-                : styles.pageIndicatorLTR,
-            ]}
+          style={[
+            styles.pageIndicator,
+          ]}
           >
             {banners.map(
               (banner, index) => (
@@ -399,7 +373,7 @@ AppStateStatus {
       justifyContent: 'flex-end',
     },
   
-    textContainer: {
+  textContainer: {
       gap: spacing.extraSmall,
   
       paddingTop: spacing.large,
@@ -409,57 +383,37 @@ AppStateStatus {
        * The additional bottom spacing leaves
        * room for the page indicator.
        */
-      paddingBottom:
-        spacing.large +
-        spacing.medium,
+    paddingBottom:
+      spacing.large +
+      spacing.medium,
+    alignItems: 'flex-start',
+  },
+
+  title: {
+    ...typography.title,
+    width: '100%',
+    color: colors.white,
+    textAlign: 'auto',
+  },
+
+  subtitle: {
+    ...typography.body,
+    width: '100%',
+    color: colors.white,
+    textAlign: 'auto',
     },
   
-    textContainerLTR: {
-      alignItems: 'flex-start',
-    },
-  
-    textContainerRTL: {
-      alignItems: 'flex-end',
-    },
-  
-    title: {
-      ...typography.title,
-      color: colors.white,
-    },
-  
-    subtitle: {
-      ...typography.body,
-      color: colors.white,
-    },
-  
-    textLTR: {
-      textAlign: 'left',
-      writingDirection: 'ltr',
-    },
-  
-    textRTL: {
-      textAlign: 'right',
-      writingDirection: 'rtl',
-    },
-  
-    pageIndicator: {
+  pageIndicator: {
       position: 'absolute',
       right: 0,
       bottom: spacing.small,
       left: 0,
   
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: spacing.small,
-    },
-  
-    pageIndicatorLTR: {
-      flexDirection: 'row',
-    },
-  
-    pageIndicatorRTL: {
-      flexDirection: 'row-reverse',
-    },
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexDirection: 'row',
+    gap: spacing.small,
+  },
   
     pageDot: {
       height: 7,

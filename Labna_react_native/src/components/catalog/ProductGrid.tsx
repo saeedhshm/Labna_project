@@ -43,8 +43,8 @@ import React, {
   }: ProductGridProps) {
     const { i18n } = useTranslation();
   
-    const isArabic =
-      i18n.resolvedLanguage === 'ar';
+  const isArabic =
+      i18n.resolvedLanguage?.startsWith('ar');
   
     const [
       containerWidth,
@@ -180,7 +180,7 @@ import React, {
       flexDirection: 'row',
     },
   
-    gridRTL: {
-      flexDirection: 'row-reverse',
-    },
+  gridRTL: {
+      flexDirection: 'row',
+  },
   });

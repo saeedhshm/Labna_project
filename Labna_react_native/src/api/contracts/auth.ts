@@ -13,6 +13,25 @@ export type CustomerAddress = {
   isDefault: boolean;
 };
 
+export type CustomerAddressInput = {
+  label: string;
+  city: string;
+  area: string;
+  street: string;
+  building: string;
+  floor?: string;
+  apartment?: string;
+  notes?: string;
+  recipientName?: string;
+  phoneNumber?: string;
+  isDefault: boolean;
+};
+
+export type DeleteAddressResponse = {
+  deleted: boolean;
+  addresses: CustomerAddress[];
+};
+
 export type Customer = {
   id: string;
   name: string;
@@ -33,6 +52,21 @@ export type RegisterRequest = {
 export type LoginRequest = {
   email: string;
   password: string;
+};
+
+export type UpdateProfileRequest = {
+  name: string;
+  phoneNumber: string;
+  email: string;
+};
+
+export type ChangePasswordRequest = {
+  currentPassword: string;
+  newPassword: string;
+};
+
+export type ChangePasswordResponse = {
+  passwordChanged: boolean;
 };
 
 export type AuthResponse = {

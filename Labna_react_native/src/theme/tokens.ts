@@ -39,12 +39,14 @@ export const colors = {
    * SwiftUI Color.red equivalent for the light interface.
    */
   error: '#FF3B30',
+  warning: '#FF9500',
 
   /**
    * Common opacity variants used by native screens.
    */
   cream25: 'rgba(250, 247, 237, 0.25)',
   cream35: 'rgba(250, 247, 237, 0.35)',
+  cream40: 'rgba(250, 247, 237, 0.40)',
   cream45: 'rgba(250, 247, 237, 0.45)',
   cream55: 'rgba(250, 247, 237, 0.55)',
 
@@ -55,6 +57,9 @@ export const colors = {
   white94: 'rgba(255, 255, 255, 0.94)',
   black08: 'rgba(0, 0, 0, 0.08)',
   black72: 'rgba(0, 0, 0, 0.72)',
+  error10: 'rgba(255, 59, 48, 0.10)',
+  error50: 'rgba(255, 59, 48, 0.50)',
+  warning10: 'rgba(255, 149, 0, 0.10)',
 } as const;
 
 /**

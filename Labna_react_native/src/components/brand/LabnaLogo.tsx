@@ -26,7 +26,7 @@ export function LabnaLogo() {
   const { t, i18n } = useTranslation();
 
   const isArabic =
-    i18n.resolvedLanguage === 'ar';
+    i18n.resolvedLanguage?.startsWith('ar');
 
   const accessibilityLabel = [
     t('brand.name'),
@@ -43,7 +43,7 @@ export function LabnaLogo() {
         styles.container,
         isArabic
           ? styles.containerRTL
-          : undefined,
+          : styles.containerLTR,
       ]}
     >
       <Image
@@ -58,7 +58,7 @@ export function LabnaLogo() {
           styles.textContainer,
           isArabic
             ? styles.textContainerRTL
-            : undefined,
+            : styles.textContainerLTR,
         ]}
       >
         <Text
@@ -91,9 +91,13 @@ export function LabnaLogo() {
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: 'row',
     alignItems: 'center',
+    direction: 'ltr',
     gap: spacing.small,
+  },
+
+  containerLTR: {
+    flexDirection: 'row',
   },
 
   containerRTL: {
@@ -107,6 +111,10 @@ const styles = StyleSheet.create({
   },
 
   textContainer: {
+    direction: 'ltr',
+  },
+
+  textContainerLTR: {
     alignItems: 'flex-start',
   },
 

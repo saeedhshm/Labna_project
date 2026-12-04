@@ -16,6 +16,7 @@ export const cartApi = {
       url: '/cart/validate',
       data: body,
       signal,
+      skipAuth: true,
     });
   },
 };

@@ -1,5 +1,24 @@
 # macOS
 .DS_Store
+._*
+
+# Local archive of the native project
+/Labna.zip
+
+# Local environment and signing credentials
+.env
+.env.*
+!.env.example
+*.p12
+*.mobileprovision
+*.jks
+
+# Local tooling and generated test/build artifacts
+.watchman-cookie-*
+*.xcresult
+*.xcarchive
+*.apk
+*.aab
 
 # Xcode user state and personal workspace data
 *.xcuserstate
@@ -25,7 +44,7 @@ DerivedData/
 .swiftpm/
 Labna/Packages/
 
-# CocoaPods / Carthage (unused, kept for future dependencies)
+# CocoaPods / Carthage
 Pods/
 Carthage/Build/
 

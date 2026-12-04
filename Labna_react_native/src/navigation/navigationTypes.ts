@@ -60,7 +60,11 @@ export type MoreStackParamList = {
 
   AddressForm: AddressFormRouteParams;
 
-  Orders: undefined;
+  Orders:
+    | {
+        pendingOrderId?: string;
+      }
+    | undefined;
 
   OrderDetail: {
     orderId: string;

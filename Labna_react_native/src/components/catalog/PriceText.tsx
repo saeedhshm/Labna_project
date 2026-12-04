@@ -40,7 +40,7 @@ export function PriceText({
   const { i18n } = useTranslation();
 
   const language: AppLanguage =
-    i18n.resolvedLanguage === 'ar'
+    i18n.resolvedLanguage?.startsWith('ar')
       ? 'ar'
       : 'en';
 

@@ -48,20 +48,20 @@ import React, {
     const [isFocused, setIsFocused] =
       useState(false);
   
-    const isArabic =
-      i18n.resolvedLanguage === 'ar';
+  const isArabic =
+      i18n.resolvedLanguage?.startsWith('ar');
   
     return (
       <View
         testID="catalog.search"
-        style={[
-          styles.container,
-  
-          isArabic
-            ? styles.containerRTL
-            : styles.containerLTR,
-  
-          isFocused
+      style={[
+        styles.container,
+
+        isArabic
+          ? styles.containerRTL
+          : styles.containerLTR,
+
+        isFocused
             ? styles.containerFocused
             : styles.containerResting,
         ]}
@@ -143,11 +143,12 @@ import React, {
   }
   
   const styles = StyleSheet.create({
-    container: {
+  container: {
       minHeight:
         sizes.buttonMinimumHeight,
   
-      flex: 1,
+    flex: 1,
+    direction: 'ltr',
       alignItems: 'center',
       gap: spacing.small,
   
@@ -157,16 +158,16 @@ import React, {
       borderRadius: radii.medium,
       borderWidth: 1,
   
-      backgroundColor: colors.cream65,
-    },
-  
-    containerLTR: {
-      flexDirection: 'row',
-    },
-  
-    containerRTL: {
-      flexDirection: 'row-reverse',
-    },
+    backgroundColor: colors.cream65,
+  },
+
+  containerLTR: {
+    flexDirection: 'row',
+  },
+
+  containerRTL: {
+    flexDirection: 'row-reverse',
+  },
   
     containerResting: {
       borderColor: colors.labnaBorder,

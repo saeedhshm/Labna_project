@@ -20,9 +20,21 @@ export {
 } from './ProductImage';
 
 export {
+  ProductImageGallery,
+} from './ProductImageGallery';
+
+export {
   BannerCarousel,
 } from './BannerCarousel';
 
 export {
   ProductGrid,
 } from './ProductGrid';
+
+export {
+  QuantityStepper,
+} from './QuantityStepper';
+
+export {
+  VariantSelector,
+} from './VariantSelector';

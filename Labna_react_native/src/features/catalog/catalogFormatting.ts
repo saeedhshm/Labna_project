@@ -131,6 +131,122 @@ export function sortProductsByFeatured(
     },
   );
 }
+
+export type CatalogSortOption =
+  | 'featured'
+  | 'name'
+  | 'priceLow'
+  | 'priceHigh';
+
+export function queryCatalogProducts(
+  products: Product[],
+  searchText: string,
+  categoryID: string | null,
+  sort: CatalogSortOption,
+  language: AppLanguage,
+): Product[] {
+  const categoryProducts = categoryID
+    ? products.filter(
+        product =>
+          product.categoryID === categoryID,
+      )
+    : products;
+
+  const filteredProducts = searchProducts(
+    categoryProducts,
+    searchText,
+    language,
+  );
+
+  switch (sort) {
+    case 'featured':
+      return sortProductsByFeatured(
+        filteredProducts,
+        language,
+      );
+
+    case 'name':
+      return [...filteredProducts].sort(
+        (first, second) =>
+          localizedText(
+            first.name,
+            language,
+          ).localeCompare(
+            localizedText(
+              second.name,
+              language,
+            ),
+            language,
+            {
+              sensitivity: 'base',
+            },
+          ),
+      );
+
+    case 'priceLow':
+      return sortProductsByPrice(
+        filteredProducts,
+        language,
+        true,
+      );
+
+    case 'priceHigh':
+      return sortProductsByPrice(
+        filteredProducts,
+        language,
+        false,
+      );
+  }
+}
+
+function sortProductsByPrice(
+  products: Product[],
+  language: AppLanguage,
+  ascending: boolean,
+): Product[] {
+  return [...products].sort(
+    (first, second) => {
+      const firstPrice =
+        getStartingPrice(first);
+
+      const secondPrice =
+        getStartingPrice(second);
+
+      if (
+        firstPrice !== null &&
+        secondPrice !== null &&
+        firstPrice !== secondPrice
+      ) {
+        return ascending
+          ? firstPrice - secondPrice
+          : secondPrice - firstPrice;
+      }
+
+      if (firstPrice !== null) {
+        return -1;
+      }
+
+      if (secondPrice !== null) {
+        return 1;
+      }
+
+      return localizedText(
+        first.name,
+        language,
+      ).localeCompare(
+        localizedText(
+          second.name,
+          language,
+        ),
+        language,
+        {
+          sensitivity: 'base',
+        },
+      );
+    },
+  );
+}
+
 export function getAvailableVariants(
   product: Product,
 ) {

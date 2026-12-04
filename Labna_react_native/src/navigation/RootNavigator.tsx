@@ -5,6 +5,7 @@ import {
 } from '@react-native-vector-icons/ionicons/static';
 
 import {
+  createNavigationContainerRef,
   NavigationContainer,
 
 } from '@react-navigation/native';
@@ -20,7 +21,6 @@ import {
 import {
   StyleSheet,
   View,
-  Text,
 } from 'react-native';
 
 
@@ -30,7 +30,6 @@ import {
 
 import {
   colors,
-  spacing,
   typography,
 } from '@src/theme';
 
@@ -42,6 +41,10 @@ import {
 import {
   labnaNavigationTheme,
 } from './navigationTheme';
+
+import {
+  DeepLinkCoordinator,
+} from './DeepLinkCoordinator';
 
 import type {
   CartStackParamList,
@@ -56,8 +59,66 @@ import {
   HomeScreen,
 } from '@src/features/home/screens';
 
+import {
+  CatalogTabScreen,
+  CatalogProductDetailsScreen,
+  CategoryCatalogScreen,
+  HomeProductDetailsScreen,
+  MoreProductDetailsScreen,
+  QuickAddScreen,
+} from '@src/features/catalog/screens';
+
+import {
+  useCart,
+} from '@src/features/cart';
+
+import {
+  CartScreen,
+} from '@src/features/cart/screens';
+
+import {
+  CheckoutReviewScreen,
+  OrderSuccessScreen,
+} from '@src/features/checkout/screens';
+
+import {
+  AboutScreen,
+  ContactScreen,
+  MoreScreen,
+} from '@src/features/more/screens';
+
+import {
+  AccountScreen,
+  ChangePasswordScreen,
+  EditProfileScreen,
+} from '@src/features/auth/screens';
+
+import {
+  AddressFormScreen,
+  AddressesScreen,
+} from '@src/features/addresses/screens';
+
+import {
+  OrderDetailScreen,
+  OrdersScreen,
+} from '@src/features/orders/screens';
+
+import {
+  FavoritesScreen,
+  HomeRecentlyViewedScreen,
+  RecentlyViewedScreen,
+} from '@src/features/favorites/screens';
+
+import {
+  BranchDetailScreen,
+  BranchesScreen,
+} from '@src/features/branches/screens';
+
 const RootStack =
   createNativeStackNavigator<RootStackParamList>();
+
+const navigationRef =
+  createNavigationContainerRef<RootStackParamList>();
 
 const MainTab =
   createBottomTabNavigator<MainTabParamList>();
@@ -73,6 +134,9 @@ const CartStack =
 
 const MoreStack =
   createNativeStackNavigator<MoreStackParamList>();
+
+let selectedMainTab: keyof MainTabParamList =
+  'HomeTab';
 
 type TabBarIconProps = {
   color: string;
@@ -129,27 +193,9 @@ const renderMoreTabIcon = createTabBarIcon(
   'ellipsis-horizontal',
 );
 
-/**
- * Temporary development-only content.
- *
- * Replace this component one screen at a time as we implement
- * Home, Catalog, Cart, and More.
- */
-function NavigationFoundationScreen() {
+function HomeNavigator() {
   const { t } = useTranslation();
 
-  return (
-    <View style={styles.placeholder}>
-      <Text style={styles.placeholderText}>
-        {t(
-          'navigation.foundationReady',
-        )}
-      </Text>
-    </View>
-  );
-}
-
-function HomeNavigator() {
   return (
     <HomeStack.Navigator
       screenOptions={
@@ -166,31 +212,28 @@ function HomeNavigator() {
 
       <HomeStack.Screen
         name="CategoryCatalog"
-        component={
-          NavigationFoundationScreen
-        }
+        component={CategoryCatalogScreen}
         options={{
-          title: '',
+          title: t('catalog.title'),
+          headerLargeTitle: true,
         }}
       />
 
       <HomeStack.Screen
         name="ProductDetails"
-        component={
-          NavigationFoundationScreen
-        }
+        component={HomeProductDetailsScreen}
         options={{
           title: '',
+          headerLargeTitle: false,
         }}
       />
 
       <HomeStack.Screen
         name="RecentlyViewed"
-        component={
-          NavigationFoundationScreen
-        }
+        component={HomeRecentlyViewedScreen}
         options={{
-          title: '',
+          title: t('recentlyViewed.title'),
+          headerLargeTitle: true,
         }}
       />
     </HomeStack.Navigator>
@@ -206,10 +249,21 @@ function CatalogNavigator() {
     >
       <CatalogStack.Screen
         name="Catalog"
-        component={NavigationFoundationScreen}
+        component={CatalogTabScreen}
         options={{
-          title: t('tab.products'),
+          title: t('catalog.title'),
           headerLargeTitle: true,
+        }}
+      />
+
+      <CatalogStack.Screen
+        name="ProductDetails"
+        component={
+          CatalogProductDetailsScreen
+        }
+        options={{
+          title: '',
+          headerLargeTitle: false,
         }}
       />
     </CatalogStack.Navigator>
@@ -225,10 +279,28 @@ function CartNavigator() {
     >
       <CartStack.Screen
         name="Cart"
-        component={NavigationFoundationScreen}
+        component={CartScreen}
         options={{
-          title: t('tab.cart'),
+          title: t('cart.title'),
           headerLargeTitle: true,
+        }}
+      />
+
+      <CartStack.Screen
+        name="CheckoutReview"
+        component={CheckoutReviewScreen}
+        options={{
+          title: t('checkout.title'),
+        }}
+      />
+
+      <CartStack.Screen
+        name="OrderSuccess"
+        component={OrderSuccessScreen}
+        options={{
+          title: t('success.title'),
+          headerBackVisible: false,
+          gestureEnabled: false,
         }}
       />
     </CartStack.Navigator>
@@ -244,10 +316,130 @@ function MoreNavigator() {
     >
       <MoreStack.Screen
         name="More"
-        component={NavigationFoundationScreen}
+        component={MoreScreen}
         options={{
-          title: t('tab.more'),
+          title: t('more.title'),
           headerLargeTitle: true,
+        }}
+      />
+
+      <MoreStack.Screen
+        name="Account"
+        component={AccountScreen}
+        options={{
+          title: t('account.title'),
+        }}
+      />
+
+      <MoreStack.Screen
+        name="EditProfile"
+        component={EditProfileScreen}
+        options={{
+          title: t('account.editProfile'),
+          headerBackVisible: false,
+        }}
+      />
+
+      <MoreStack.Screen
+        name="Addresses"
+        component={AddressesScreen}
+        options={{
+          title: t('addresses.title'),
+          headerLargeTitle: true,
+        }}
+      />
+
+      <MoreStack.Screen
+        name="AddressForm"
+        component={AddressFormScreen}
+        options={{
+          presentation: 'formSheet',
+          headerBackVisible: false,
+          title: '',
+        }}
+      />
+
+      <MoreStack.Screen
+        name="ChangePassword"
+        component={ChangePasswordScreen}
+        options={{
+          title: t('account.changePassword'),
+        }}
+      />
+
+      <MoreStack.Screen
+        name="Orders"
+        component={OrdersScreen}
+        options={{
+          title: t('orders.title'),
+          headerLargeTitle: true,
+        }}
+      />
+
+      <MoreStack.Screen
+        name="OrderDetail"
+        component={OrderDetailScreen}
+        options={{
+          title: t('orders.detail.title'),
+        }}
+      />
+
+      <MoreStack.Screen
+        name="Favorites"
+        component={FavoritesScreen}
+        options={{
+          title: t('favorites.title'),
+          headerLargeTitle: true,
+        }}
+      />
+
+      <MoreStack.Screen
+        name="RecentlyViewed"
+        component={RecentlyViewedScreen}
+        options={{
+          title: t('recentlyViewed.title'),
+          headerLargeTitle: true,
+        }}
+      />
+
+      <MoreStack.Screen
+        name="ProductDetails"
+        component={MoreProductDetailsScreen}
+        options={{
+          title: '',
+          headerLargeTitle: false,
+        }}
+      />
+
+      <MoreStack.Screen
+        name="About"
+        component={AboutScreen}
+        options={{
+          title: t('more.aboutLabna'),
+        }}
+      />
+
+      <MoreStack.Screen
+        name="Branches"
+        component={BranchesScreen}
+        options={{
+          title: t('more.branches'),
+        }}
+      />
+
+      <MoreStack.Screen
+        name="BranchDetail"
+        component={BranchDetailScreen}
+        options={{
+          title: '',
+        }}
+      />
+
+      <MoreStack.Screen
+        name="Contact"
+        component={ContactScreen}
+        options={{
+          title: t('more.contact'),
         }}
       />
     </MoreStack.Navigator>
@@ -256,9 +448,11 @@ function MoreNavigator() {
 
 function MainTabNavigator() {
   const { t } = useTranslation();
+  const { totalQuantity } = useCart();
 
   return (
     <MainTab.Navigator
+      initialRouteName={selectedMainTab}
       screenOptions={{
         headerShown: false,
 
@@ -305,11 +499,10 @@ function MainTabNavigator() {
           title: t('tab.cart'),
           tabBarIcon: renderCartTabIcon,
 
-          /**
-           * We will connect this to the real cart quantity
-           * when CartStore is implemented.
-           */
-          tabBarBadge: undefined,
+          tabBarBadge:
+            totalQuantity > 0
+              ? totalQuantity
+              : undefined,
         }}
       />
 
@@ -327,9 +520,11 @@ function MainTabNavigator() {
 
 export function RootNavigator() {
   const { i18n } = useTranslation();
+  const [navigationReady, setNavigationReady] =
+    React.useState(false);
 
   const language: AppLanguage =
-    i18n.resolvedLanguage === 'ar'
+    i18n.resolvedLanguage?.startsWith('ar')
       ? 'ar'
       : 'en';
 
@@ -337,37 +532,94 @@ export function RootNavigator() {
     ? 'rtl'
     : 'ltr';
 
+  React.useEffect(() => {
+    setNavigationReady(false);
+  }, [language]);
+
   return (
-    <NavigationContainer
-      key={language}
-      direction={direction}
-      theme={labnaNavigationTheme}
+    <View
+      style={[
+        styles.navigationRoot,
+        direction === 'rtl'
+          ? styles.navigationRootRTL
+          : styles.navigationRootLTR,
+      ]}
     >
-      <RootStack.Navigator
-        screenOptions={{
-          headerShown: false,
-          contentStyle: {
-            backgroundColor: colors.white,
-          },
+      <DeepLinkCoordinator
+        navigationRef={navigationRef}
+        navigationReady={navigationReady}
+      />
+
+      <NavigationContainer
+        key={language}
+        ref={navigationRef}
+        direction={direction}
+        theme={labnaNavigationTheme}
+        onReady={() => {
+          setNavigationReady(true);
+        }}
+        onStateChange={state => {
+          const rootRoute =
+            state?.routes[state.index];
+          const tabState = rootRoute?.state;
+          const tabRoute =
+            tabState?.routes[
+              tabState.index ?? 0
+            ];
+
+          if (
+            tabRoute &&
+            isMainTabName(tabRoute.name)
+          ) {
+            selectedMainTab = tabRoute.name;
+          }
         }}
       >
-        <RootStack.Screen
-          name="MainTabs"
-          component={MainTabNavigator}
-        />
-        <RootStack.Screen
-          name="QuickAdd"
-          component={
-            NavigationFoundationScreen
-          }
-          options={{
-            headerShown: true,
-            presentation: 'modal',
-            title: '',
+        <RootStack.Navigator
+          screenOptions={{
+            headerShown: false,
+            contentStyle: {
+              backgroundColor: colors.white,
+            },
           }}
-        />
-      </RootStack.Navigator>
-    </NavigationContainer>
+        >
+          <RootStack.Screen
+            name="MainTabs"
+            component={MainTabNavigator}
+          />
+          <RootStack.Screen
+            name="QuickAdd"
+            component={QuickAddScreen}
+            options={{
+              headerShown: true,
+              headerBackVisible: false,
+              presentation: 'formSheet',
+              sheetAllowedDetents: [0.5, 1],
+              sheetInitialDetentIndex: 0,
+              sheetGrabberVisible: true,
+              headerTintColor:
+                colors.labnaGreen,
+              headerTitleStyle: {
+                ...typography.headline,
+                color: colors.labnaInk,
+              },
+              headerShadowVisible: false,
+            }}
+          />
+        </RootStack.Navigator>
+      </NavigationContainer>
+    </View>
+  );
+}
+
+function isMainTabName(
+  value: string,
+): value is keyof MainTabParamList {
+  return (
+    value === 'HomeTab' ||
+    value === 'CatalogTab' ||
+    value === 'CartTab' ||
+    value === 'MoreTab'
   );
 }
 
@@ -392,17 +644,16 @@ const stackScreenOptions = {
 } as const;
 
 const styles = StyleSheet.create({
-  placeholder: {
+  navigationRoot: {
     flex: 1,
-    gap: spacing.medium,
-    justifyContent: 'center',
-    padding: spacing.large,
-    backgroundColor: colors.cream25,
   },
-  placeholderText: {
-    ...typography.body,
-    color: colors.labnaMuted,
-    textAlign: 'center',
+
+  navigationRootLTR: {
+    direction: 'ltr',
+  },
+
+  navigationRootRTL: {
+    direction: 'rtl',
   },
 
   topInset: {
