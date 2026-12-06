@@ -394,6 +394,12 @@ export const dashboardMetrics = z.strictObject({
   revenueMinor: money,
   ordersCount: z.number().int().min(0),
   averageOrderValueMinor: money,
+  previousPeriod: z.strictObject({
+    revenueMinor: money, ordersCount: z.number().int().min(0), averageOrderValueMinor: money,
+  }),
+  topBranches: z.array(z.strictObject({
+    branchID: id, name: localized.nullable(), revenueMinor: money, ordersCount: z.number().int().min(0),
+  })).max(5),
   ordersByStatus: z.record(orderStatus, z.number().int().min(0)),
   topProducts: z.array(z.strictObject({ productID: id, name: localized, unitsSold: z.number().int().min(0), revenueMinor: money })).max(10),
   lowStockCount: z.number().int().min(0),

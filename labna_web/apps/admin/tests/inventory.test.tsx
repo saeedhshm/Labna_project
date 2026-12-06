@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { InventoryPage } from '../src/pages/InventoryPage';
 
@@ -22,10 +23,10 @@ const page = (data: unknown) => new Response(JSON.stringify({ data, meta: { requ
   headers: { 'Content-Type': 'application/json' },
 });
 
-function setup(fetchMock: ReturnType<typeof vi.fn>) {
+function setup(fetchMock: ReturnType<typeof vi.fn>, path = '/inventory') {
   vi.stubGlobal('fetch', fetchMock);
   const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
-  render(<QueryClientProvider client={client}><InventoryPage /></QueryClientProvider>);
+  render(<MemoryRouter initialEntries={[path]}><QueryClientProvider client={client}><InventoryPage /></QueryClientProvider></MemoryRouter>);
 }
 
 function inventoryFetch() {
@@ -42,6 +43,15 @@ function inventoryFetch() {
 }
 
 describe('InventoryPage', () => {
+  it('opens the dashboard stock alert with the matching server filter', async () => {
+    const fetchMock = inventoryFetch();
+    setup(fetchMock, '/inventory?stock=out');
+    expect(screen.getByLabelText('حالة المخزون')).toHaveValue('out');
+    await waitFor(() => expect(fetchMock.mock.calls.some(([url]) => url.includes('outOfStock=true'))).toBe(true));
+    await userEvent.click(screen.getByRole('button', { name: 'إعادة ضبط' }));
+    expect(screen.getByLabelText('حالة المخزون')).toHaveValue('');
+  });
+
   it('renders branch and variant labels, quantities, and a clear low-stock state', async () => {
     setup(inventoryFetch());
 

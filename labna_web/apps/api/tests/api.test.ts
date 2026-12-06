@@ -286,6 +286,13 @@ describe('API foundation and catalog', () => {
     expect(dashboard.body.data.ordersByStatus).toMatchObject({ completed: 1, cancelled: 1 });
     expect(dashboard.body.data.topProducts[0]).toMatchObject({ productID: 'milk-full', unitsSold: 2, revenueMinor: 7000 });
     expect(dashboard.body.data.salesByDay[0]).toMatchObject({ revenueMinor: 7800, ordersCount: 1 });
+    expect(dashboard.body.data.topBranches).toEqual([{ branchID: 'main', name: branch.name, revenueMinor: 7800, ordersCount: 1 }]);
+    expect(dashboard.body.data.previousPeriod.ordersCount).toBe(0);
+    const tomorrow = new Date(`${created.body.data.createdAt.slice(0, 10)}T00:00:00.000Z`).getTime() + 86400_000;
+    const nextDay = await request(app).get('/api/v1/admin/dashboard').set('Authorization', bearer).query({
+      from: new Date(tomorrow).toISOString(), to: new Date(tomorrow + 86400_000 - 1).toISOString(),
+    });
+    expect(nextDay.body.data).toMatchObject({ ordersCount: 0, topBranches: [], previousPeriod: { ordersCount: 1, revenueMinor: 7800, averageOrderValueMinor: 7800 } });
   });
 
   it('registers customers, stores addresses and lists their own orders', async () => {

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   inventoryAdjustmentCommand,
   inventoryThresholdPatch,
@@ -26,8 +27,32 @@ const nonnegativeInteger = /^\d+$/;
 const errorMessage = (failure: unknown, fallback: string) => failure instanceof ApiError ? failure.message : fallback;
 
 export function InventoryPage() {
-  const [draft, setDraft] = useState({ branchID: '', variantID: '', stockState: '' });
-  const [filters, setFilters] = useState<InventoryFilters>({});
+  const [params, setParams] = useSearchParams();
+  const stock = params.get('stock');
+  const applied = {
+    branchID: params.get('branchID') ?? '',
+    variantID: params.get('variantID') ?? '',
+    stockState: stock === 'out' || stock === 'low' || stock === 'stable' ? stock : '',
+  };
+  return <InventoryView key={params.toString()} applied={applied} onApply={values => {
+    const next = new URLSearchParams();
+    if (values.branchID) next.set('branchID', values.branchID);
+    if (values.variantID.trim()) next.set('variantID', values.variantID.trim());
+    if (values.stockState) next.set('stock', values.stockState);
+    setParams(next);
+  }} />;
+}
+
+type FilterFields = { branchID: string; variantID: string; stockState: string };
+
+function InventoryView({ applied, onApply }: { applied: FilterFields; onApply: (values: FilterFields) => void }) {
+  const [draft, setDraft] = useState(applied);
+  const filters: InventoryFilters = {
+    branchID: applied.branchID || undefined,
+    variantID: applied.variantID || undefined,
+    lowStock: applied.stockState === 'low' ? true : applied.stockState === 'stable' ? false : undefined,
+    outOfStock: applied.stockState === 'out' || undefined,
+  };
   const [adjusting, setAdjusting] = useState<InventoryDTO | null>(null);
   const [threshold, setThreshold] = useState<InventoryDTO | null>(null);
   const [history, setHistory] = useState<InventoryDTO | null>(null);
@@ -40,25 +65,16 @@ export function InventoryPage() {
   const branchNames = new Map(branchItems.map(branch => [branch.id, ar(branch.name)]));
   const variantNames = new Map(productItems.flatMap(product => product.variants.map(variant => [variant.id, `${ar(product.name)} - ${ar(variant.label)}`] as const)));
 
-  function applyFilters() {
-    setFilters({
-      ...(draft.branchID ? { branchID: draft.branchID } : {}),
-      ...(draft.variantID.trim() ? { variantID: draft.variantID.trim() } : {}),
-      ...(draft.stockState === 'low' ? { lowStock: true } : {}),
-      ...(draft.stockState === 'stable' ? { lowStock: false } : {}),
-      ...(draft.stockState === 'out' ? { outOfStock: true } : {}),
-    });
-  }
-
   function resetFilters() {
-    setDraft({ branchID: '', variantID: '', stockState: '' });
-    setFilters({});
+    const empty = { branchID: '', variantID: '', stockState: '' };
+    setDraft(empty);
+    onApply(empty);
   }
 
   return (
     <div className="stack">
       <Panel title="المخزون">
-        <form className="inventory-filters" onSubmit={event => { event.preventDefault(); applyFilters(); }}>
+        <form className="inventory-filters" onSubmit={event => { event.preventDefault(); onApply(draft); }}>
           <Field label="الفرع" htmlFor="inventory-branch">
             <div className="field">
               <select id="inventory-branch" value={draft.branchID} onChange={event => setDraft({ ...draft, branchID: event.target.value })}>
