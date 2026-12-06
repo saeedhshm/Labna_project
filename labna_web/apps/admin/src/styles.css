@@ -173,6 +173,17 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 /* Inventory */
 .inventory-filters, .movement-filters { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); align-items: end; }
 .inventory-filters__actions { display: flex; gap: 0.5rem; align-items: center; padding-bottom: 0.05rem; }
+.inventory-filters > * {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0.35rem;
+  align-self: stretch;
+  align-items: start;
+}
+.inventory-filters > .inventory-filters__actions { grid-template-columns: max-content max-content; justify-content: start; }
+.inventory-filters > .inventory-filters__actions > button { grid-row: 2; }
+.inventory-filters :is(input, select, button) { min-block-size: 2.875rem; }
 .inventory-table { min-width: 980px; }
 .inventory-table td > small { display: block; color: var(--muted); margin-top: 0.15rem; }
 .inventory-row--low { background: #fffaf3; }

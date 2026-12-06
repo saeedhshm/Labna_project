@@ -60,18 +60,23 @@ export function InventoryPage() {
       <Panel title="المخزون">
         <form className="inventory-filters" onSubmit={event => { event.preventDefault(); applyFilters(); }}>
           <Field label="الفرع" htmlFor="inventory-branch">
-            <select id="inventory-branch" value={draft.branchID} onChange={event => setDraft({ ...draft, branchID: event.target.value })}>
-              <option value="">كل الفروع</option>
-              {branchItems.map(branch => <option key={branch.id} value={branch.id}>{ar(branch.name)} ({branch.id})</option>)}
-            </select>
-            {branches.hasNextPage ? <button type="button" className="ghost" onClick={() => void branches.fetchNextPage()} disabled={branches.isFetchingNextPage}>{branches.isFetchingNextPage ? 'جارٍ التحميل…' : 'عرض المزيد من الفروع'}</button> : null}
+            <div className="field">
+              <select id="inventory-branch" value={draft.branchID} onChange={event => setDraft({ ...draft, branchID: event.target.value })}>
+                <option value="">كل الفروع</option>
+                {branchItems.map(branch => <option key={branch.id} value={branch.id}>{ar(branch.name)} ({branch.id})</option>)}
+              </select>
+              {branches.hasNextPage ? <button type="button" className="ghost" onClick={() => void branches.fetchNextPage()} disabled={branches.isFetchingNextPage}>{branches.isFetchingNextPage ? 'جارٍ التحميل…' : 'عرض المزيد من الفروع'}</button> : null}
+            </div>
           </Field>
-          <Field label="معرّف الخيار" htmlFor="inventory-variant" hint="يمكن اختيار خيار معروف أو إدخال المعرّف مباشرة.">
-            <input id="inventory-variant" dir="ltr" list="inventory-variants" value={draft.variantID} onChange={event => setDraft({ ...draft, variantID: event.target.value })} />
-            <datalist id="inventory-variants">
-              {[...variantNames].map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-            </datalist>
-            {products.hasNextPage ? <button type="button" className="ghost" onClick={() => void products.fetchNextPage()} disabled={products.isFetchingNextPage}>{products.isFetchingNextPage ? 'جارٍ التحميل…' : 'تحميل خيارات منتجات إضافية'}</button> : null}
+          <Field label="معرف المنتج" htmlFor="inventory-variant">
+            <div className="field">
+              <input id="inventory-variant" dir="ltr" list="inventory-variants" aria-describedby="inventory-product-hint" value={draft.variantID} onChange={event => setDraft({ ...draft, variantID: event.target.value })} />
+              <datalist id="inventory-variants">
+                {[...variantNames].map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+              </datalist>
+              {products.hasNextPage ? <button type="button" className="ghost" onClick={() => void products.fetchNextPage()} disabled={products.isFetchingNextPage}>{products.isFetchingNextPage ? 'جارٍ التحميل…' : 'تحميل خيارات منتجات إضافية'}</button> : null}
+              <p id="inventory-product-hint" className="field__hint">اختر المنتج بالحجم المطلوب من القائمة أو أدخل معرّفه مباشرة.</p>
+            </div>
           </Field>
           <Field label="حالة المخزون" htmlFor="inventory-low-stock">
             <select id="inventory-low-stock" value={draft.stockState} onChange={event => setDraft({ ...draft, stockState: event.target.value })}>
