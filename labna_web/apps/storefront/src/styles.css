@@ -1982,3 +1982,11 @@ main {
 .error-boundary .button {
   margin-top: 0.75rem;
 }
+.address-map {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.address-map button:disabled {
+  opacity: 0.55;
+}

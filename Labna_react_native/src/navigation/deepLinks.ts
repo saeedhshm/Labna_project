@@ -19,7 +19,7 @@ export function parseDeepLink(
     return null;
   }
 
-  if (url.protocol.toLowerCase() !== 'labna:') {
+  if (url.protocol.toLowerCase() !== 'labna-rn:') {
     return null;
   }
 

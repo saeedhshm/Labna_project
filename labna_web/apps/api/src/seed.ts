@@ -176,17 +176,15 @@ try {
 
   const finalStore = await Store.findOne({ id: 'store' }).lean();
   if (demoCustomer && finalStore?.defaultPickupBranchID) {
-    const customerID = 'demo-customer';
-    await Customer.updateOne({ email: demoCustomer.email }, { $setOnInsert: {
-      id: customerID,
+    const customer = await Customer.findOneAndUpdate({ email: demoCustomer.email }, { $setOnInsert: {
       name: 'Demo Customer',
       phoneNumber: '+201012345678',
       email: demoCustomer.email,
       passwordHash: await hash(demoCustomer.password),
       isActive: true,
       addresses: [{ id: 'demo-home', label: 'Home', recipientName: 'Demo Customer', phoneNumber: '+201012345678', city: 'Cairo', area: 'Maadi', street: 'Road 9', building: '12', floor: '3', apartment: '5', notes: 'Demo address', isDefault: true }],
-    } }, { upsert: true });
-    await createDemoOrders(customerID, finalStore.defaultPickupBranchID);
+    } }, { upsert: true, new: true }).select('id').lean();
+    await createDemoOrders(customer.id, finalStore.defaultPickupBranchID);
   }
 
   const [categoryCount, productCount, bannerCount, branchCount, variantCount, customerCount, orderCount] = await Promise.all([

@@ -5,7 +5,7 @@ import Foundation
 /// Deep links are produced by widgets, notifications and share sheets, so
 /// string concatenation is never done at the call sites.
 enum DeepLinkURLBuilder {
-    nonisolated static let scheme = "labna"
+    nonisolated static let scheme = "labna-rn"
 
     nonisolated static func url(for deepLink: DeepLink) -> URL? {
         switch deepLink {

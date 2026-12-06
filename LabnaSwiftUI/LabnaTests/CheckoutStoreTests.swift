@@ -223,6 +223,7 @@ struct CheckoutStoreTests {
             id: "addr-1",
             label: "Home",
             city: "Cairo",
+            coordinate: .init(latitude: 29.96, longitude: 31.26),
             area: "Maadi",
             street: "Road 9",
             building: "12",
@@ -255,15 +256,7 @@ struct CheckoutStoreTests {
             name: account.name,
             phoneNumber: account.phoneNumber,
             email: account.email,
-            addresses: account.addresses.map { address in
-                [
-                    "id": address.id, "label": address.label, "city": address.city,
-                    "area": address.area, "street": address.street, "building": address.building,
-                    "floor": address.floor ?? "", "apartment": address.apartment ?? "",
-                    "notes": address.notes ?? "", "recipientName": address.recipientName ?? "",
-                    "phoneNumber": address.phoneNumber ?? "", "isDefault": address.isDefault
-                ]
-            }
+            addresses: try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(account.addresses)) as? [[String: Any]])
         )
         let auth = AuthStore(service: service)
         // Checkout reads the address book and contact details off the session, so
@@ -343,6 +336,7 @@ struct CheckoutStoreTests {
         let address = try #require(body["address"] as? [String: Any])
         #expect(address["city"] as? String == "Cairo")
         #expect(address["building"] as? String == "12")
+        #expect(address["coordinate"] as? [String: Double] == ["latitude": 29.96, "longitude": 31.26])
         #expect((address["notes"] as? String)?.contains("Call on arrival") == true)
     }
 

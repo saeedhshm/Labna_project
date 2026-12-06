@@ -105,14 +105,10 @@ export function hasCoordinates(branch: Pick<PublicBranch, 'coordinate'>): boolea
   return Number.isFinite(latitude) && Number.isFinite(longitude);
 }
 
-/**
- * External directions deep link. Deliberately no map SDK: the demo needs a
- * useful action, not a rendered map.
- */
 export function directionsURL(branch: Pick<PublicBranch, 'coordinate'>): string | null {
   if (!hasCoordinates(branch)) return null;
   const { latitude, longitude } = branch.coordinate;
-  return `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`;
+  return `https://www.openstreetmap.org/directions?route=;${latitude},${longitude}`;
 }
 
 export function coordinatesLabel(branch: Pick<PublicBranch, 'coordinate'>, locale: Locale): string | null {

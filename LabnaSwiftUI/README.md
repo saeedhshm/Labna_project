@@ -62,7 +62,7 @@ JSONCatalogRepository
 ## هيكل المشروع
 
 ```text
-Labna/
+LabnaSwiftUI/
 ├── Labna.xcodeproj
 ├── Info.plist
 ├── README.md

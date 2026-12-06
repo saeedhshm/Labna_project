@@ -85,7 +85,7 @@ jest.mock(
   }),
 );
 
-jest.mock('react-native-maps', () => {
+jest.mock('@maplibre/maplibre-react-native', () => {
   const React = require('react');
   const { View } = require('react-native');
   const MapView = props =>
@@ -93,7 +93,9 @@ jest.mock('react-native-maps', () => {
 
   return {
     __esModule: true,
-    default: MapView,
-    Marker: props => React.createElement(View, props),
+    Map: MapView,
+    Camera: () => null,
+    ViewAnnotation: MapView,
+    TransformRequestManager: { addHeader: jest.fn() },
   };
 });

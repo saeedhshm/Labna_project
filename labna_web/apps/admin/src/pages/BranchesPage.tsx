@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { id, schemas, type BranchDTO } from '@labna/contracts';
+import { LocationMap } from '@labna/maps';
 import { ApiError } from '../api/client';
 import { useArchiveMutation, useResourceList, useResourceMutation } from '../api/queries';
 import { ConfirmDialog, FormDialog, TextPreview } from '../components/Dialog';
@@ -14,8 +15,6 @@ const emptyDraft = {
   id: '',
   name: { ar: '', en: '' },
   address: { ar: '', en: '' },
-  latitude: '',
-  longitude: '',
   phoneNumber: '',
   timeZoneIdentifier: 'Africa/Cairo',
   isVisible: true,
@@ -132,8 +131,6 @@ function BranchDialog({ record, onClose }: { record: BranchDTO | null; onClose: 
           id: record.id,
           name: record.name,
           address: record.address,
-          latitude: String(record.coordinate.latitude),
-          longitude: String(record.coordinate.longitude),
           phoneNumber: record.phoneNumber ?? '',
           timeZoneIdentifier: record.timeZoneIdentifier,
           isVisible: record.isVisible,
@@ -143,12 +140,14 @@ function BranchDialog({ record, onClose }: { record: BranchDTO | null; onClose: 
       : emptyDraft,
   );
   const [schedule, setSchedule] = useState<Schedule[]>(record ? fromOpeningHours(record.openingHours) : emptySchedule());
+  const [coordinate, setCoordinate] = useState(record?.coordinate);
   const [overrides, setOverrides] = useState<DateOverride[]>(record ? record.dateOverrides : []);
   const [error, setError] = useState<string>();
   const [fieldError, setFieldError] = useState<Record<string, string>>({});
   const mutation = useResourceMutation('branches');
 
   async function submit() {
+    if (!coordinate) return;
     setError(undefined);
     setFieldError({});
     const scheduleProblems = validateSchedule([
@@ -162,7 +161,7 @@ function BranchDialog({ record, onClose }: { record: BranchDTO | null; onClose: 
     const base = {
       name: draft.name,
       address: draft.address,
-      coordinate: { latitude: Number(draft.latitude), longitude: Number(draft.longitude) },
+      coordinate,
       phoneNumber: isBlank(draft.phoneNumber) ? null : draft.phoneNumber.trim(),
       timeZoneIdentifier: draft.timeZoneIdentifier,
       isVisible: draft.isVisible,
@@ -201,6 +200,7 @@ function BranchDialog({ record, onClose }: { record: BranchDTO | null; onClose: 
       onSubmit={() => void submit()}
       error={error}
       busy={mutation.isPending}
+      submitDisabled={!coordinate}
     >
       {record ? null : (
         <Field label="المعرّف" htmlFor="branch-id" error={fieldError.id}>
@@ -209,14 +209,14 @@ function BranchDialog({ record, onClose }: { record: BranchDTO | null; onClose: 
       )}
       <LocalizedField id="branch-name" label="الاسم" value={draft.name} onChange={name => setDraft({ ...draft, name })} error={fieldError['name.ar'] ?? fieldError['name.en']} />
       <LocalizedField id="branch-address" label="العنوان" value={draft.address} onChange={address => setDraft({ ...draft, address })} multiline rows={2} error={fieldError['address.ar']} />
-      <div className="inline-fields">
-        <Field label="خط العرض" htmlFor="branch-latitude" error={fieldError['coordinate.latitude']}>
-          <input id="branch-latitude" type="number" step="any" dir="ltr" value={draft.latitude} onChange={event => setDraft({ ...draft, latitude: event.target.value })} required />
-        </Field>
-        <Field label="خط الطول" htmlFor="branch-longitude" error={fieldError['coordinate.longitude']}>
-          <input id="branch-longitude" type="number" step="any" dir="ltr" value={draft.longitude} onChange={event => setDraft({ ...draft, longitude: event.target.value })} required />
-        </Field>
-      </div>
+      <fieldset className="field">
+        <legend>موقع الفرع على الخريطة</legend>
+        <p className="field__hint">اضغط على مدخل الفرع أو اسحب الدبوس لضبط موقعه. بلوحة المفاتيح، حرّك الخريطة بالأسهم واضغط Enter لاختيار المركز.</p>
+        <LocationMap language="ar" label="اختيار موقع الفرع" coordinate={coordinate} onSelect={setCoordinate} />
+        <p className="field__hint" role="status">{coordinate
+          ? <>الإحداثيات المحددة: <bdi dir="ltr">{coordinate.latitude.toFixed(5)}, {coordinate.longitude.toFixed(5)}</bdi></>
+          : 'اختر موقع الفرع على الخريطة لتتمكن من الحفظ.'}</p>
+      </fieldset>
       <div className="inline-fields">
         <Field label="رقم الهاتف" htmlFor="branch-phone" hint="بصيغة دولية، أو اتركه فارغًا." error={fieldError.phoneNumber}>
           <input id="branch-phone" dir="ltr" value={draft.phoneNumber} onChange={event => setDraft({ ...draft, phoneNumber: event.target.value })} placeholder="+201001234567" />

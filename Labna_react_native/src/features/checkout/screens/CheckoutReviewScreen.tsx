@@ -1071,6 +1071,7 @@ function buildCheckoutRequest({
       city: address.city,
       area: address.area,
       street: address.street,
+      coordinate: address.coordinate,
       building: address.building,
       floor: address.floor ?? '',
       apartment: address.apartment ?? '',

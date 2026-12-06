@@ -9,10 +9,12 @@ import { useCart } from '../cart';
 import { money } from '../format';
 import { useLanguage } from '../i18n';
 import { usePageMeta } from '../meta';
+import { AddressMap } from '../LocationMap';
 
 /** Blank rather than demo values: nothing is invented for the shopper, and the
  * signed-in customer plus a saved address fill the form instead. */
 const blankForm = {
+  coordinate: undefined as CustomerAddressDTO['coordinate'],
   name: '',
   phoneNumber: '',
   email: '',
@@ -32,6 +34,7 @@ type FormErrors = Partial<Record<keyof FormState | 'items', string>>;
 
 function addressToForm(address: CustomerAddressDTO) {
   return {
+    coordinate: address.coordinate,
     city: address.city,
     area: address.area,
     street: address.street,
@@ -84,6 +87,7 @@ export function CheckoutPage() {
   const buildRequest = () => ({
     customer: { name: form.name.trim(), phoneNumber: form.phoneNumber.trim(), email: form.email.trim() || undefined },
     address: {
+      coordinate: form.coordinate,
       city: form.city.trim(),
       area: form.area.trim(),
       street: form.street.trim(),
@@ -202,7 +206,10 @@ export function CheckoutPage() {
                   </label>
                 ))}
                 <label className={`saved-address${selectedAddressID === '' ? ' is-selected' : ''}`}>
-                  <input type="radio" name="saved-address" value="" checked={selectedAddressID === ''} onChange={() => setSelectedAddressID('')} />
+                  <input type="radio" name="saved-address" value="" checked={selectedAddressID === ''} onChange={() => {
+                    setSelectedAddressID('');
+                    setForm(current => ({ ...current, coordinate: undefined, city: '', area: '', street: '', building: '', floor: '', apartment: '', notes: '' }));
+                  }} />
                   <span>
                     <strong>{t('عنوان جديد', 'New address')}</strong>
                   </span>
@@ -239,6 +246,7 @@ export function CheckoutPage() {
               {t('ملاحظات', 'Notes')}
               <textarea value={form.notes} onChange={(event) => set('notes', event.target.value)} />
             </label>
+            <AddressMap key={selectedAddressID} address={form} onChange={fields => setForm(current => ({ ...current, ...fields }))} />
           </fieldset>
 
           <fieldset>

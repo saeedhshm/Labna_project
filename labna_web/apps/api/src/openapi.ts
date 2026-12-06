@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import {
-  schemas, resources, id, loginBody, settingsPatch, versionBody,
+  schemas, resources, id, loginBody, settingsPatch, versionBody, mapLookup, mapPlace,
   inventoryDTO, inventoryMovementDTO, inventoryAdjustmentCommand, inventoryThresholdPatch,
 } from './contracts.js';
 
@@ -36,6 +36,10 @@ namedSchemas.InventoryMovement = json(inventoryMovementDTO);
 namedSchemas.InventoryAdjustment = json(inventoryAdjustmentCommand);
 namedSchemas.InventoryThresholdPatch = json(inventoryThresholdPatch);
 const paths: Record<string, any> = {};
+paths['/maps/lookup'] = { post: {
+  summary: 'Find address candidates by entered address or delivery pin', requestBody: body(json(mapLookup)),
+  responses: { '200': response(envelope(json(z.array(mapPlace)))), ...errors },
+} };
 for (const resource of resources) {
   const schema = schemas[resource];
   namedSchemas[`${resource}Create`] = json(schema.extend({ id }));

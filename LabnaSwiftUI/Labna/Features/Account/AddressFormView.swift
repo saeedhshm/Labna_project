@@ -49,6 +49,10 @@ struct AddressFormView: View {
                     field(.apartment, "addresses.apartment", text: $draft.apartment)
                 }
 
+                Section("branches.location") {
+                    AddressLocationView(draft: $draft)
+                }
+
                 Section("addresses.section.contact") {
                     field(.recipientName, "addresses.recipientName", text: $draft.recipientName, contentType: .name)
                     field(

@@ -122,10 +122,10 @@ version قديم =>409. الحذف أرشفة، ولا يمكن إعادة اس�
 
 ## استيراد كتالوج iOS
 
-`npm run seed` يستورد `seed/ios-catalog/`، وهي نسخة من `Labna/Labna/Resources/Data/*.json`، ليبقى مشروع الويب مستقلًا. حدّث النسخة بعد أي تعديل في التطبيق:
+`npm run seed` يستورد `seed/ios-catalog/`، وهي نسخة من `LabnaSwiftUI/Labna/Resources/Data/*.json`، ليبقى مشروع الويب مستقلًا. حدّث النسخة بعد أي تعديل في التطبيق:
 
 ```bash
-cp ../Labna/Labna/Resources/Data/{categories,products,banners,branches}.json seed/ios-catalog/
+cp ../LabnaSwiftUI/Labna/Resources/Data/{categories,products,banners,branches}.json seed/ios-catalog/
 ```
 
 الاستيراد يمر عبر `catalog-service.ts` نفسه الذي تستخدمه مسارات HTTP، فتطبق القواعد نفسها: التحقق من المخططات، فحص المراجع، هوية الخيارات الثابتة، معاملة تزامنية، صفوف مخزون، وسجل تدقيق. السجل الموجود يُحدَّث بإصدار `version` التالي بدل إنشاء نسخة ثانية.

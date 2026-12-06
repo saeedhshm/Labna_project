@@ -85,6 +85,11 @@ describe('CheckoutPage', () => {
       vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
         const url = String(input);
         if (url.includes('/cart/validate')) return jsonResponse(cartResponse());
+        if (url.endsWith('/maps/lookup')) {
+          const body = JSON.parse(String(init?.body));
+          return jsonResponse([{ label: body.coordinate ? 'Suggested street' : 'Matching place', city: 'Cairo', area: 'Maadi', street: 'Road 10',
+            coordinate: body.coordinate ? { latitude: 30, longitude: 31 } : { latitude: 30.01, longitude: 31.01 } }]);
+        }
         if (url.includes('/orders')) {
           orderBodies.push(JSON.parse(String(init?.body ?? '{}')));
           return jsonResponse({ orderNumber: 'LBN-TEST-1' });
@@ -103,12 +108,18 @@ describe('CheckoutPage', () => {
     await userEvent.type(screen.getByLabelText('Area'), 'Maadi');
     await userEvent.type(screen.getByLabelText('Street'), 'Road 9');
     await userEvent.type(screen.getByLabelText('Building'), '12');
+    await userEvent.click(screen.getByRole('button', { name: 'Find address on map' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Matching place' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Suggest address for pin' }));
+    const suggestion = await screen.findByRole('button', { name: /Use address: Suggested street/ });
+    expect(screen.getByLabelText('Street')).toHaveValue('Road 9');
+    await userEvent.click(suggestion);
     await userEvent.click(place);
 
     expect(await screen.findByRole('heading', { name: 'Created order' })).toBeInTheDocument();
     expect(orderBodies[0]).toMatchObject({
       customer: { name: 'Demo Customer', phoneNumber: '+201012345678' },
-      address: { city: 'Cairo', area: 'Maadi', street: 'Road 9', building: '12' },
+      address: { city: 'Cairo', area: 'Maadi', street: 'Road 10', building: '12', coordinate: { latitude: 30.01, longitude: 31.01 } },
       items: [{ productID: 'milk-full', variantID: 'milk-full-250', quantity: 2 }],
       paymentMethod: 'cash_on_delivery',
     });

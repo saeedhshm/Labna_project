@@ -229,7 +229,7 @@ describe('API foundation and catalog', () => {
     await Inventory.updateOne({ branchID: 'main', variantID: 'milk-full-1l' }, { $set: { onHand: 5, reserved: 0 } });
     const checkout = {
       customer: { name: 'Demo Customer', phoneNumber: '+201012345678', email: 'demo@example.com' },
-      address: { city: 'Cairo', area: 'Maadi', street: 'Road 9', building: '12', floor: '3', apartment: '5', notes: 'Ring once' },
+      address: { city: 'Cairo', area: 'Maadi', street: 'Road 9', building: '12', floor: '3', apartment: '5', notes: 'Ring once', coordinate: branch.coordinate },
       items: [{ productID: 'milk-full', variantID: 'milk-full-1l', quantity: 2, unitPriceMinor: 1 }],
       couponCode: 'LABNA10',
       paymentMethod: 'demo_card_success',
@@ -245,10 +245,12 @@ describe('API foundation and catalog', () => {
     const detail = await request(app).get(`/api/v1/orders/${created.body.data.orderNumber}`);
     expect(detail.status).toBe(200);
     expect(detail.body.data.id).toBe(created.body.data.id);
+    expect(detail.body.data.address.coordinate).toBeUndefined();
     expect(detail.body.data.statusHistory.map((item: { status: string }) => item.status)).toEqual(['pending']);
 
     const adminList = await request(app).get('/api/v1/admin/orders').set('Authorization', bearer).query({ q: created.body.data.orderNumber });
     expect(adminList.status).toBe(200);
+    expect(adminList.body.data[0].address.coordinate).toEqual(branch.coordinate);
     expect(adminList.body.data.map((order: { orderNumber: string }) => order.orderNumber)).toContain(created.body.data.orderNumber);
     expect((await request(app).patch(`/api/v1/admin/orders/${created.body.data.id}/status`).set('Authorization', bearer).send({ status: 'completed' })).status).toBe(409);
 
@@ -300,7 +302,7 @@ describe('API foundation and catalog', () => {
     expect((await request(app).get('/api/v1/admin/products').set('Authorization', customerBearer)).status).toBe(401);
     expect((await request(app).get('/api/v1/customer/addresses')).status).toBe(401);
     expect((await request(app).post('/api/v1/customer/addresses').set('Authorization', customerBearer).send({ label: '', city: 'C', area: 'M', street: 'R', building: '' })).status).toBe(422);
-    const address = await request(app).post('/api/v1/customer/addresses').set('Authorization', customerBearer).send({ label: 'Home', recipientName: 'Receiver One', phoneNumber: '+201012345678', city: 'Cairo', area: 'Maadi', street: 'Road 9', building: '12' });
+    const address = await request(app).post('/api/v1/customer/addresses').set('Authorization', customerBearer).send({ label: 'Home', recipientName: 'Receiver One', phoneNumber: '+201012345678', city: 'Cairo', area: 'Maadi', street: 'Road 9', building: '12', coordinate: branch.coordinate });
     expect(address.status).toBe(201);
     expect(address.body.data).toMatchObject({ label: 'Home', recipientName: 'Receiver One', phoneNumber: '+201012345678', isDefault: true });
     const work = await request(app).post('/api/v1/customer/addresses').set('Authorization', customerBearer).send({ label: 'Work', city: 'Cairo', area: 'Zamalek', street: 'Office St', building: '5' });
@@ -315,6 +317,7 @@ describe('API foundation and catalog', () => {
     expect(addresses.body.data.find((item: { id: string }) => item.id === address.body.data.id).isDefault).toBe(false);
     const updatedAddress = await request(app).patch(`/api/v1/customer/addresses/${address.body.data.id}`).set('Authorization', customerBearer).send({ label: 'Home Updated', isDefault: true, apartment: '7' });
     expect(updatedAddress.status).toBe(200);
+    expect(updatedAddress.body.data.coordinate).toEqual(branch.coordinate);
     expect(updatedAddress.body.data).toMatchObject({ label: 'Home Updated', apartment: '7', isDefault: true });
     const deletedDefault = await request(app).delete(`/api/v1/customer/addresses/${address.body.data.id}`).set('Authorization', customerBearer);
     expect(deletedDefault.status).toBe(200);

@@ -19,9 +19,7 @@ import type {
   NativeStackScreenProps,
 } from '@react-navigation/native-stack';
 
-import MapView, {
-  Marker,
-} from 'react-native-maps';
+import { LocationMap } from '@src/components/LocationMap';
 
 import {
   SafeAreaView,
@@ -190,7 +188,6 @@ function LocationCard({
     branch.address,
     language,
   );
-  const { latitude, longitude } = branch.coordinate;
 
   return (
     <View style={styles.card}>
@@ -198,27 +195,11 @@ function LocationCard({
         {t('branches.location')}
       </Text>
 
-      <MapView
-        accessibilityLabel={`${name}, ${address}`}
+      <LocationMap
+        label={`${name}, ${address}`}
         testID="branch.map"
-        initialRegion={{
-          latitude,
-          longitude,
-          latitudeDelta: 0.035,
-          longitudeDelta: 0.035,
-        }}
-        mapType="standard"
-        rotateEnabled={false}
-        pitchEnabled={false}
-        style={styles.map}
-      >
-        <Marker
-          coordinate={{ latitude, longitude }}
-          title={name}
-          description={address}
-          pinColor={colors.labnaGreen}
-        />
-      </MapView>
+        coordinate={branch.coordinate}
+      />
 
       <View style={styles.iconTextRow}>
         <Ionicons
@@ -235,7 +216,7 @@ function LocationCard({
         title={t('branches.directions')}
         testID="branch.directions"
         onPress={() => {
-          openDirections(branch, language).catch(
+          openDirections(branch).catch(
             () => undefined,
           );
         }}
@@ -341,33 +322,12 @@ function ContactCard({ branch }: { branch: Branch }) {
 
 async function openDirections(
   branch: Branch,
-  language: AppLanguage,
 ) {
   const { latitude, longitude } = branch.coordinate;
-  const name = encodeURIComponent(
-    localizedText(branch.name, language),
-  );
   const destination = `${latitude},${longitude}`;
-  const nativeURL = Platform.select({
-    ios:
-      `http://maps.apple.com/?daddr=${destination}&dirflg=d`,
-    android:
-      `google.navigation:q=${destination}&mode=d`,
-    default:
-      `https://www.google.com/maps/dir/?api=1&destination=${destination}`,
-  });
-
-  if (
-    nativeURL &&
-    await Linking.canOpenURL(nativeURL)
-  ) {
-    await Linking.openURL(nativeURL);
-    return;
-  }
-
-  await Linking.openURL(
-    `https://www.google.com/maps/search/?api=1&query=${destination}%20${name}`,
-  );
+  await Linking.openURL(Platform.OS === 'ios'
+    ? `https://maps.apple.com/?daddr=${destination}&dirflg=d`
+    : `https://www.openstreetmap.org/directions?route=;${destination}`);
 }
 
 function weekdayTranslationKey(
@@ -446,11 +406,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.small,
-  },
-  map: {
-    height: 250,
-    overflow: 'hidden',
-    borderRadius: radii.medium,
   },
   iconTextRow: {
     flexDirection: 'row',

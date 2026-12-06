@@ -9,6 +9,9 @@ const schema = z.object({
   CURSOR_SECRET: z.string().min(64),
   WEB_ORIGINS: origins,
   MEDIA_ORIGINS: origins,
+  NOMINATIM_BASE_URL: z.url({ protocol: /^https?$/ }).refine(value =>
+    new URL(value).hostname.toLowerCase().replace(/\.$/, '') !== 'nominatim.openstreetmap.org',
+    'Use a private address lookup provider').optional(),
   SEED_ADMIN_EMAIL: z.email().toLowerCase().optional(),
   SEED_ADMIN_PASSWORD: z.string().min(12).max(200).optional(),
   SEED_CUSTOMER_EMAIL: z.email().toLowerCase().optional(),

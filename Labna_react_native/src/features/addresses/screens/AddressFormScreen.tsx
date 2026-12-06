@@ -3,6 +3,7 @@ import React, {
   useEffect,
   useLayoutEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 
@@ -70,6 +71,8 @@ import {
 import {
   addressErrorTranslationKey,
 } from './AddressesScreen';
+import { LocationMap } from '@src/components/LocationMap';
+import { AddressMapActions } from '../AddressMapActions';
 
 type AddressFormScreenProps =
   NativeStackScreenProps<
@@ -78,6 +81,7 @@ type AddressFormScreenProps =
   >;
 
 type AddressDraft = {
+  coordinate?: CustomerAddress['coordinate'];
   label: string;
   city: string;
   area: string;
@@ -93,7 +97,7 @@ type AddressDraft = {
 
 type AddressField = Exclude<
   keyof AddressDraft,
-  'isDefault'
+  'isDefault' | 'coordinate'
 >;
 
 type AddressErrors = Partial<
@@ -136,6 +140,13 @@ export function AddressFormScreen({
 
   const [didValidate, setDidValidate] =
     useState(false);
+  const loadedID = useRef(editingAddress?.id);
+  useEffect(() => {
+    if (editingAddress && loadedID.current !== editingAddress.id) {
+      loadedID.current = editingAddress.id;
+      setDraft(addressDraft(editingAddress, auth.customer?.name ?? '', auth.customer?.phoneNumber ?? ''));
+    }
+  }, [editingAddress, auth.customer?.name, auth.customer?.phoneNumber]);
 
   const errors = useMemo(
     () => validateAddress(draft),
@@ -398,6 +409,9 @@ export function AddressFormScreen({
             }}
           />
 
+          <Text>{t('map.hint')}</Text>
+          <LocationMap label={t('map.hint')} coordinate={draft.coordinate} onSelect={coordinate => setDraft(current => ({ ...current, coordinate }))} />
+          <AddressMapActions key={JSON.stringify([draft.city, draft.area, draft.street, draft.coordinate])} address={draft} onChange={patch => setDraft(current => ({ ...current, ...patch }))} />
           <AddressFieldInput
             field="floor"
             label={t('addresses.floor')}
@@ -619,6 +633,7 @@ function addressDraft(
 ): AddressDraft {
   return {
     label: address?.label ?? '',
+    coordinate: address?.coordinate,
     city: address?.city ?? '',
     area: address?.area ?? '',
     street: address?.street ?? '',
@@ -715,6 +730,7 @@ function addressInput(
 
   return {
     label: draft.label.trim(),
+    coordinate: draft.coordinate,
     city: draft.city.trim(),
     area: draft.area.trim(),
     street: draft.street.trim(),

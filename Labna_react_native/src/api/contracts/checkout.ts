@@ -9,6 +9,7 @@ export type CheckoutCustomer = {
 };
 
 export type CheckoutAddress = {
+  coordinate?: import('./catalog').Branch['coordinate'];
   city: string;
   area: string;
   street: string;

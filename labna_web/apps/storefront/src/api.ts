@@ -13,6 +13,8 @@ import type {
   CustomerProfilePatch,
   CustomerRegisterBody,
   OrderDTO,
+  MapLookup,
+  MapPlace,
 } from '@labna/contracts';
 import type { Detail, Locale, Page, ProductFilters, PublicBanner, PublicBranch, PublicCategory, PublicProduct } from './types';
 
@@ -73,6 +75,7 @@ function query(values: Record<string, string | number | boolean | undefined>) {
 }
 
 export const api = {
+  mapLookup: (body: MapLookup) => request<{ data: MapPlace[] }>('/maps/lookup', undefined, json(body)),
   categories: (signal?: AbortSignal) => request<Page<PublicCategory>>('/categories?limit=100', signal),
   banners: (signal?: AbortSignal) => request<Page<PublicBanner>>('/banners?limit=20', signal),
   branches: (signal?: AbortSignal) => request<Page<PublicBranch>>('/branches?limit=20', signal),

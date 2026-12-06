@@ -5,7 +5,7 @@
 ## المنفّذ الآن
 
 - Express 5 + TypeScript + Mongoose، مع health endpoints وإيقاف منظم للسيرفر.
-- استيراد كتالوج تطبيق iOS (`Labna/Labna/Resources/Data`) عبر أمر `npm run seed`، بنفس قواعد الكتابة المستخدمة في لوحة الإدارة.
+- استيراد كتالوج تطبيق iOS (`LabnaSwiftUI/Labna/Resources/Data`) عبر أمر `npm run seed`، بنفس قواعد الكتابة المستخدمة في لوحة الإدارة.
 - Storefront React على `5175`: Home, Catalog, Product details, Cart, Checkout, Order tracking, Login/Register, Account, Addresses, My Orders, Reorder.
 - Admin React على `5174`: Catalog, Inventory, Orders lifecycle, Dashboard analytics, Settings.
 - Customer auth وStaff auth منفصلان: Argon2، JWT access tokens، refresh cookies دوارة، logout.
@@ -21,6 +21,21 @@
 - اختبارات للـ API واللوحة تغطي catalog, auth, cart, orders, inventory, dashboard, forms.
 
 ما ليس production حقيقيًا: الدفع وOTP والإشعارات ورفع الصور مزيفة/غير منفذة عمدًا؛ الهدف Demo قوي للـ CV وليس متجرًا ماليًا حقيقيًا.
+
+### خرائط الفروع وعناوين التوصيل
+
+يعرض المتجر خرائط OpenStreetMap عبر Leaflet ويعرضها تطبيق React Native عبر MapLibre. لا يحتاج عرض الفروع أو اختيار دبوس يدويًا إلى مفتاح أو إذن موقع. يحفظ الخادم النقطة الاختيارية مع العنوان ونسخة عنوان الطلب. يستخدم تطبيق SwiftUI خرائط Apple والبحث الأصلي.
+
+لتفعيل البحث في الاتجاهين على الويب وReact Native، من `labna_web`:
+
+```bash
+docker compose --profile maps up -d nominatim
+docker compose logs -f nominatim
+```
+
+تستورد الخدمة بيانات مصر في أول تشغيل وتحفظ الفهرس في وحدة تخزين Docker. بعد اكتمال الاستيراد اضبط `NOMINATIM_BASE_URL=http://127.0.0.1:8080/` في `apps/api/.env` وأعد تشغيل الـAPI. يرسل التطبيق الشارع والمنطقة والمدينة أو النقطة فقط عند طلب البحث. لا تضبط هذا المتغير على خادم Nominatim العام لعناوين العملاء.
+
+يمكن تغيير مصدر بلاطات الويب عبر `VITE_MAP_TILE_URL` (قالب يتضمن `{z}/{x}/{y}`)؛ المصدر الافتراضي يخضع لـ[سياسة بلاطات OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/). فهرس البحث المحلي لا يستضيف بلاطات الخريطة.
 
 ## Architecture
 
@@ -87,7 +102,7 @@ Customer: customer@example.com / password123
 لتحديث نسخة الكتالوج بعد تعديل ملفات JSON في تطبيق iOS:
 
 ```bash
-cp ../Labna/Labna/Resources/Data/{categories,products,banners,branches}.json seed/ios-catalog/
+cp ../LabnaSwiftUI/Labna/Resources/Data/{categories,products,banners,branches}.json seed/ios-catalog/
 ```
 
 لا يغيّر `npm run seed` كلمة مرور حساب مدير أو عميل موجود. المنفذ الافتراضي `3001`.

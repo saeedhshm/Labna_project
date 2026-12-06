@@ -41,6 +41,8 @@ test.describe('Browse to order', () => {
     await page.getByLabel('Area').fill('Maadi');
     await page.getByLabel('Street').fill('Road 9');
     await page.getByLabel('Building').fill('12');
+    await page.getByRole('region', { name: /Tap the entrance/ }).click({ position: { x: 100, y: 120 } });
+    await expect(page.locator('.delivery-map-pin')).toBeVisible();
     await page.getByRole('button', { name: 'Place order' }).click();
 
     await expect(page).toHaveURL(/\/orders\/LBN-E2E-1/);
@@ -48,7 +50,7 @@ test.describe('Browse to order', () => {
     expect(api.orders).toHaveLength(1);
     expect(api.orders[0]).toMatchObject({
       customer: { name: 'Nour Hassan', phoneNumber: '+201099988877' },
-      address: { city: 'Cairo', area: 'Maadi', street: 'Road 9', building: '12' },
+      address: { city: 'Cairo', area: 'Maadi', street: 'Road 9', building: '12', coordinate: { latitude: expect.any(Number), longitude: expect.any(Number) } },
     });
   });
 

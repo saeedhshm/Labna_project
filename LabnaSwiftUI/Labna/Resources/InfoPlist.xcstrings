@@ -1,0 +1,12 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSLocationWhenInUseUsageDescription": {
+      "localizations": {
+        "ar": { "stringUnit": { "state": "translated", "value": "نستخدم موقعك لتحديد نقطة التوصيل عندما تطلب ذلك." } },
+        "en": { "stringUnit": { "state": "translated", "value": "Use your location to place the delivery pin when you request it." } }
+      }
+    }
+  },
+  "version": "1.0"
+}

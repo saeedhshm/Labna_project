@@ -48,6 +48,7 @@ struct CheckoutCustomer: Codable, Hashable, Sendable {
 
 /// Delivery address, matching `checkoutAddress`.
 struct CheckoutAddress: Codable, Hashable, Sendable {
+    var coordinate: Branch.Coordinate? = nil
     let city: String
     let area: String
     let street: String

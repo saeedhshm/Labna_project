@@ -5,9 +5,10 @@ import { api, ApiError } from '../api';
 import { useAuth } from '../auth';
 import { useLanguage } from '../i18n';
 import { usePageMeta } from '../meta';
+import { AddressMap } from '../LocationMap';
 
 type FormErrors = Record<string, string>;
-type AddressForm = Record<Exclude<keyof CustomerAddressInput, 'isDefault'>, string> & { isDefault: boolean };
+type AddressForm = Record<Exclude<keyof CustomerAddressInput, 'isDefault' | 'coordinate'>, string> & Pick<CustomerAddressInput, 'isDefault' | 'coordinate'>;
 
 const blankAddress = (name = '', phone = ''): AddressForm => ({
   label: '',
@@ -24,6 +25,7 @@ const blankAddress = (name = '', phone = ''): AddressForm => ({
 });
 
 const toForm = (address: CustomerAddressDTO): AddressForm => ({
+  coordinate: address.coordinate,
   label: address.label,
   recipientName: address.recipientName ?? '',
   phoneNumber: address.phoneNumber ?? '',
@@ -209,6 +211,7 @@ export function AddressesPage() {
             <label htmlFor={field('notes')}>{t('ملاحظات إضافية', 'Additional notes')}</label>
             <textarea id={field('notes')} value={values.notes} onChange={(event) => setValues({ ...values, notes: event.target.value })} />
           </div>
+          <AddressMap key={editingID ?? 'new'} address={values} onChange={fields => setValues(current => ({ ...current, ...fields }))} />
           <label className="check-filter">
             <input type="checkbox" checked={values.isDefault} onChange={(event) => setValues({ ...values, isDefault: event.target.checked })} /> {t('اجعله العنوان الافتراضي', 'Make default address')}
           </label>

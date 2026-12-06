@@ -123,7 +123,12 @@ function OrderDialog({ orderID, onClose }: { orderID: string; onClose: () => voi
       {data ? (
         <div className="order-detail">
           <section><h3>العميل</h3><p><strong>{data.customer.name}</strong><br /><span dir="ltr">{data.customer.phoneNumber}</span><br />{data.customer.email ?? 'لا يوجد بريد'}</p></section>
-          <section><h3>العنوان</h3><p>{data.address.city}، {data.address.area}، {data.address.street}، مبنى {data.address.building}{data.address.floor ? `، دور ${data.address.floor}` : ''}{data.address.apartment ? `، شقة ${data.address.apartment}` : ''}</p>{data.address.notes ? <p className="hint">{data.address.notes}</p> : null}</section>
+          <section>
+            <h3>العنوان</h3>
+            <p>{data.address.city}، {data.address.area}، {data.address.street}، مبنى {data.address.building}{data.address.floor ? `، دور ${data.address.floor}` : ''}{data.address.apartment ? `، شقة ${data.address.apartment}` : ''}</p>
+            {data.address.coordinate && <a href={`https://www.openstreetmap.org/?mlat=${data.address.coordinate.latitude}&mlon=${data.address.coordinate.longitude}#map=18/${data.address.coordinate.latitude}/${data.address.coordinate.longitude}`} target="_blank" rel="noreferrer">فتح موقع التوصيل على الخريطة</a>}
+            {data.address.notes ? <p className="hint">{data.address.notes}</p> : null}
+          </section>
           <section><h3>العناصر</h3><ul className="order-items">{data.items.map(item => <li key={`${item.productID}:${item.variantID}`}><img src={item.imageURL} alt="" /><span>{ar(item.productName)} - {ar(item.variantLabel)} × {item.quantity}</span><strong>{money(item.lineTotalMinor, item.currencyCode)}</strong></li>)}</ul></section>
           <section><h3>الأسعار والدفع</h3><dl className="summary"><div><dt>المجموع الفرعي</dt><dd>{money(data.subtotalMinor, data.currencyCode)}</dd></div><div><dt>التوصيل</dt><dd>{money(data.deliveryFeeMinor, data.currencyCode)}</dd></div><div><dt>الخصم</dt><dd>{money(data.discountMinor, data.currencyCode)}</dd></div><div><dt>الإجمالي</dt><dd>{money(data.totalMinor, data.currencyCode)}</dd></div><div><dt>الدفع</dt><dd>{data.payment.method} / {data.payment.status}</dd></div></dl></section>
           <section><h3>الحالة</h3><p><span className={`tag order-status order-status--${data.status}`}>{statusLabel[data.status]}</span></p><div className="status-actions">{nextStatuses[data.status].map(status => <button key={status} type="button" className={status === 'cancelled' ? 'danger-ghost' : 'primary'} onClick={() => void move(status)} disabled={mutation.isPending}>{statusLabel[status]}</button>)}</div></section>

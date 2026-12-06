@@ -1,6 +1,6 @@
 # Labna mock data — القسم الثاني
 
-Files: `Labna/Labna/Resources/Data/`. Xcode's synchronized app group includes these JSON resources in the app bundle. The tests decode the actual bundled resources. Local/remote repositories are documented in `Docs/DataLayer.md`.
+Files: `LabnaSwiftUI/Labna/Resources/Data/`. Xcode's synchronized app group includes these JSON resources in the app bundle. The tests decode the actual bundled resources. Local/remote repositories are documented in `Docs/DataLayer.md`.
 
 ## Contract
 

@@ -13,6 +13,7 @@ struct CustomerAddress: Codable, Equatable, Sendable, Identifiable {
     let id: String
     let label: String
     let city: String
+    var coordinate: Branch.Coordinate? = nil
     let area: String
     let street: String
     let building: String
@@ -25,7 +26,7 @@ struct CustomerAddress: Codable, Equatable, Sendable, Identifiable {
 
     func withDefault(_ isDefault: Bool) -> CustomerAddress {
         CustomerAddress(
-            id: id, label: label, city: city, area: area, street: street, building: building,
+            id: id, label: label, city: city, coordinate: coordinate, area: area, street: street, building: building,
             floor: floor, apartment: apartment, notes: notes, recipientName: recipientName,
             phoneNumber: phoneNumber, isDefault: isDefault
         )
@@ -42,6 +43,7 @@ struct CustomerAddress: Codable, Equatable, Sendable, Identifiable {
 struct CustomerAddressInput: Codable, Equatable, Sendable {
     var label: String
     var city: String
+    var coordinate: Branch.Coordinate?
     var area: String
     var street: String
     var building: String

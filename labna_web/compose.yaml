@@ -1,4 +1,18 @@
 services:
+  nominatim:
+    image: mediagis/nominatim:5.3
+    profiles: ["maps"]
+    environment:
+      PBF_URL: https://download.geofabrik.de/africa/egypt-latest.osm.pbf
+    ports: ["127.0.0.1:8080:8080"]
+    shm_size: 1gb
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/status"]
+      interval: 20s
+      timeout: 5s
+      start_period: 1h
+      retries: 3
+    volumes: ["nominatim-data:/var/lib/postgresql/16/main"]
   mongo:
     image: mongo:8.0
     command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
@@ -12,4 +26,5 @@ services:
       timeout: 5s
       retries: 20
 volumes:
+  nominatim-data:
   mongo-data:

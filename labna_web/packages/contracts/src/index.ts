@@ -55,10 +55,21 @@ export const timeZoneIdentifier = z.string().refine(value => {
   }
 }, 'Invalid IANA time zone');
 
+export const coordinate = z.strictObject({ latitude: z.number().min(-90).max(90), longitude: z.number().min(-180).max(180) });
+export type Coordinate = z.infer<typeof coordinate>;
+
+export const mapLookup = z.union([
+  z.strictObject({ query: z.string().trim().min(2).max(404), language: z.enum(['ar', 'en']) }),
+  z.strictObject({ coordinate, language: z.enum(['ar', 'en']) }),
+]);
+export type MapLookup = z.infer<typeof mapLookup>;
+export const mapPlace = z.strictObject({ coordinate, label: z.string(), city: z.string(), area: z.string(), street: z.string() });
+export type MapPlace = z.infer<typeof mapPlace>;
+
 export const branchFields = {
   name: localized,
   address: localized,
-  coordinate: z.strictObject({ latitude: z.number().min(-90).max(90), longitude: z.number().min(-180).max(180) }),
+  coordinate,
   phoneNumber: z.string().regex(/^\+[1-9]\d{7,14}$/).nullable(),
   timeZoneIdentifier,
   openingHours,
@@ -247,6 +258,7 @@ export const orderStatus = z.enum(['pending', 'confirmed', 'preparing', 'ready',
 export const paymentMethod = z.enum(['cash_on_delivery', 'demo_card_success', 'demo_card_failure']);
 export const paymentStatus = z.enum(['pending', 'paid', 'failed']);
 export const checkoutAddress = z.strictObject({
+  coordinate: coordinate.optional(),
   city: z.string().trim().min(2).max(100),
   area: z.string().trim().min(2).max(100),
   street: z.string().trim().min(3).max(200),

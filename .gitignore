@@ -26,7 +26,7 @@ xcuserdata/
 *.xcworkspace/xcuserdata/
 *.xcodeproj/xcuserdata/
 *.xcodeproj/project.xcworkspace/xcuserdata/
-Labna/Labna.xcodeproj/xcshareddata/
+LabnaSwiftUI/Labna.xcodeproj/xcshareddata/
 *.moved-aside
 *.xccheckout
 *.xcscmblueprint
@@ -42,7 +42,7 @@ DerivedData/
 # Package.resolved stays tracked to pin dependency versions.
 .build/
 .swiftpm/
-Labna/Packages/
+LabnaSwiftUI/Packages/
 
 # CocoaPods / Carthage
 Pods/

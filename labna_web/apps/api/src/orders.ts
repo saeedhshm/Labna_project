@@ -22,7 +22,10 @@ export function ordersRouter() {
   router.get('/orders/:id', async (req, res) => {
     const order = await Order.findOne({ $or: [{ id: req.params.id }, { orderNumber: req.params.id }] }).lean();
     if (!order) throw new ApiError(404, 'NOT_FOUND', 'Order not found');
-    respond(res, toOrderDTO(order));
+    // Public order-number lookups must not disclose a precise home location.
+    const dto = toOrderDTO(order);
+    delete dto.address.coordinate;
+    respond(res, dto);
   });
 
   return router;

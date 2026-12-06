@@ -14,6 +14,7 @@ import { cartRouter } from './cart.js';
 import { adminOrdersRouter, ordersRouter } from './orders.js';
 import { customerAuthentication } from './customer-auth.js';
 import { dashboardRouter } from './dashboard.js';
+import { mapRouter } from './maps.js';
 import { adminCustomersRouter } from './admin-customers.js';
 
 export function createApp(config: Config) {
@@ -48,6 +49,7 @@ export function createApp(config: Config) {
   app.use('/api/v1/admin/dashboard', auth.requireStaff, auth.requireManager, dashboardRouter());
   app.use('/api/v1/admin', auth.requireStaff, auth.requireManager, catalog.admin);
   app.use('/api/v1', cartRouter());
+  app.use('/api/v1/maps', mapRouter(config));
   app.use('/api/v1', customerAuth.optionalCustomer, ordersRouter());
   app.use('/api/v1', catalog.publicRouter);
   app.use(() => { throw new ApiError(404, 'NOT_FOUND', 'Endpoint not found'); });

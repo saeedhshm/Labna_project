@@ -1,0 +1,6 @@
+.delivery-map-pin {
+  border: 3px solid white;
+  border-radius: 50%;
+  background: #176043;
+  box-shadow: 0 1px 4px #2229;
+}

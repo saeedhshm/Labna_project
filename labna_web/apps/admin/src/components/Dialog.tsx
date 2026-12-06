@@ -8,6 +8,7 @@ export function FormDialog({
   onSubmit,
   error,
   busy,
+  submitDisabled = false,
   children,
 }: {
   title: string;
@@ -16,6 +17,7 @@ export function FormDialog({
   onSubmit: () => void;
   error?: string;
   busy?: boolean;
+  submitDisabled?: boolean;
   children: ReactNode;
 }) {
   // Optimistic locking rejects a duplicate edit, but a create has no version to
@@ -38,7 +40,7 @@ export function FormDialog({
         <form
           onSubmit={event => {
             event.preventDefault();
-            if (submitting.current) return;
+            if (submitDisabled || submitting.current) return;
             submitting.current = true;
             onSubmit();
           }}
@@ -49,7 +51,7 @@ export function FormDialog({
             <button type="button" className="ghost" onClick={onClose}>
               إلغاء
             </button>
-            <button type="submit" className="primary" disabled={busy}>
+            <button type="submit" className="primary" disabled={busy || submitDisabled}>
               {busy ? 'جارٍ الحفظ…' : submitLabel}
             </button>
           </footer>

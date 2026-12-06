@@ -1,4 +1,5 @@
 export type CustomerAddress = {
+  coordinate?: import('./catalog').Branch['coordinate'];
   id: string;
   label: string;
   recipientName?: string;
@@ -14,6 +15,7 @@ export type CustomerAddress = {
 };
 
 export type CustomerAddressInput = {
+  coordinate?: CustomerAddress['coordinate'];
   label: string;
   city: string;
   area: string;

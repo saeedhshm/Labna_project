@@ -1,6 +1,18 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Tap the map to mark the entrance." : {
+      "localizations" : { "ar" : { "stringUnit" : { "state" : "translated", "value" : "اضغط على الخريطة لتحديد المدخل." } } }
+    },
+    "Find address on map" : {
+      "localizations" : { "ar" : { "stringUnit" : { "state" : "translated", "value" : "اعرض العنوان على الخريطة" } } }
+    },
+    "Suggest address for pin" : {
+      "localizations" : { "ar" : { "stringUnit" : { "state" : "translated", "value" : "اقترح عنوانًا للنقطة" } } }
+    },
+    "Location unavailable. Choose a point manually." : {
+      "localizations" : { "ar" : { "stringUnit" : { "state" : "translated", "value" : "تعذر تحديد الموقع. اختر نقطة يدويًا." } } }
+    },
     "" : {
 
     },

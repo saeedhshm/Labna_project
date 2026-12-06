@@ -1,4 +1,15 @@
 export const en = {
+  map: {
+    hint: 'Tap the map to mark the entrance.',
+    selected: 'Selected delivery pin: {{latitude}}, {{longitude}}',
+    search: 'Find address on map',
+    reverse: 'Suggest address for pin',
+    current: 'Use my current location',
+    noResults: 'No matching address.',
+    loadError: 'Could not load the map.',
+    unavailable: 'Lookup unavailable. Enter the address and choose a point manually.',
+    gpsUnavailable: 'Location unavailable. Choose a point on the map.',
+  },
   image: {
     loading: 'Loading image',
     unavailable: 'Image unavailable',

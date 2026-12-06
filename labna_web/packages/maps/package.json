@@ -1,0 +1,17 @@
+{
+  "name": "@labna/maps",
+  "private": true,
+  "type": "module",
+  "exports": "./LocationMap.tsx",
+  "dependencies": {
+    "@labna/contracts": "*",
+    "leaflet": "^1.9.4"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.23",
+    "@types/react": "^19.3.0"
+  }
+}

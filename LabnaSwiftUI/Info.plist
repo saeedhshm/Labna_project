@@ -4,6 +4,8 @@
 <dict>
 	<key>LABNA_API_BASE_URL</key>
 	<string>$(LABNA_API_BASE_URL)</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Use your location to place the delivery pin when you request it.</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>

@@ -7,6 +7,7 @@ struct AddressFormDraft: Equatable, Sendable {
     var recipientName = ""
     var phoneNumber = ""
     var city = ""
+    var coordinate: Branch.Coordinate?
     var area = ""
     var street = ""
     var building = ""
@@ -22,6 +23,7 @@ struct AddressFormDraft: Equatable, Sendable {
         recipientName = address.recipientName ?? ""
         phoneNumber = address.phoneNumber ?? ""
         city = address.city
+        coordinate = address.coordinate
         area = address.area
         street = address.street
         building = address.building
@@ -44,6 +46,7 @@ struct AddressFormDraft: Equatable, Sendable {
         CustomerAddressInput(
             label: label.trimmed,
             city: city.trimmed,
+            coordinate: coordinate,
             area: area.trimmed,
             street: street.trimmed,
             building: building.trimmed,

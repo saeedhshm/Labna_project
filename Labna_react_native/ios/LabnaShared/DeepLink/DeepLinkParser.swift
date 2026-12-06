@@ -23,7 +23,7 @@ extension DeepLinkParsing {
 /// A single matchable route.
 ///
 /// `pathPrefix` lists the leading path components that identify the route so
-/// the same type can describe both custom scheme URLs (`labna://product/1`,
+/// the same type can describe both custom scheme URLs (`labna-rn://product/1`,
 /// prefix `[]`) and future universal links
 /// (`https://<domain>/products/1`, prefix `["products"]`).
 nonisolated struct DeepLinkRoute: Sendable {
@@ -45,7 +45,7 @@ nonisolated struct DeepLinkRoute: Sendable {
     }
 }
 
-/// Default parser for the `labna://` custom scheme.
+/// Default parser for the `labna-rn://` custom scheme.
 ///
 /// Routes are data driven, so adding a destination means appending one entry
 /// to `schemeRoutes` (and, later, a `webRoute` once a real domain exists).

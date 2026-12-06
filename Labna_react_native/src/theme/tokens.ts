@@ -7,8 +7,8 @@ import type {
  * Labna design tokens
  *
  * Native source:
- * Labna/LabnaShared/DesignSystem/LabnaTheme.swift
- * Labna/Labna/Core/DesignSystem/LabnaButtonStyles.swift
+ * LabnaSwiftUI/LabnaShared/DesignSystem/LabnaTheme.swift
+ * LabnaSwiftUI/Labna/Core/DesignSystem/LabnaButtonStyles.swift
  *
  * The native application is light-only.
  */

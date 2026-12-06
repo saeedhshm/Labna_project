@@ -131,6 +131,7 @@ final class CheckoutStore {
             .filter { !$0.isEmpty }
             .joined(separator: "\n")
         return CheckoutAddress(
+            coordinate: address.coordinate,
             city: address.city,
             area: address.area,
             street: address.street,

@@ -44,7 +44,7 @@ Bundled JSON currently references four generic Unsplash images over HTTPS. Exact
 
 ## Editing data
 
-The four files in `Labna/Labna/Resources/Data/` are synchronized into the app target automatically. Their contract and validation rules are documented in `Docs/MockData.md`. Preserve stable IDs, translated fields, integer minor-unit prices and valid cross-resource references. Run `MockDataTests` after every edit.
+The four files in `LabnaSwiftUI/Labna/Resources/Data/` are synchronized into the app target automatically. Their contract and validation rules are documented in `Docs/MockData.md`. Preserve stable IDs, translated fields, integer minor-unit prices and valid cross-resource references. Run `MockDataTests` after every edit.
 
 To use an API, construct `AppContainer` with `AppConfiguration(dataSource: .remote(baseURL: ...))`. The endpoint contract, paths, errors and DTO migration guidance are in `Docs/DataLayer.md`. Production credentials and secrets must not be committed to JSON, source files or build settings.
 

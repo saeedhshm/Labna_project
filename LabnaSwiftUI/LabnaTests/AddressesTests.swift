@@ -280,7 +280,11 @@ struct AddressesTests {
     }
 
     @Test func draftPrefillsFromAnExistingAddress() {
-        let draft = AddressFormDraft(address: home)
+        var pinned = home
+        pinned.coordinate = .init(latitude: 29.96, longitude: 31.26)
+        let draft = AddressFormDraft(address: pinned)
+        #expect(draft.input().coordinate == pinned.coordinate)
+        #expect(pinned.withDefault(false).coordinate == pinned.coordinate)
         #expect(draft.label == "Home")
         #expect(draft.city == "Cairo")
         #expect(draft.isDefault)

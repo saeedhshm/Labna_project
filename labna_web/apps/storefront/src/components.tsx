@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { money, unit } from './format';
 import { useLanguage } from './i18n';
 import { useFavorites } from './favorites';
+import { LocationMap } from './LocationMap';
 import type { PublicBanner, PublicBranch, PublicCategory, PublicProduct, PublicVariant } from './types';
 import { text } from './types';
 import { clampQuantity, galleryImages, startingPrice, type QuantityBounds } from './product-detail';
@@ -56,6 +57,7 @@ export function BranchCard({ branch }: { branch: PublicBranch }) {
       </header>
 
       <p className="branch-card__address">{text(branch.address, locale)}</p>
+      {coordinates && <LocationMap coordinate={branch.coordinate} label={text(branch.name, locale)} />}
 
       <dl className="branch-card__facts">
         {telHref(branch.phoneNumber) ? (
